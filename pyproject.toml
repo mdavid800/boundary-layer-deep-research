@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundary-layer-research"
+version = "0.1.0"
+description = "Deep research engine for offshore wind farm data verification using TrajectoryKit"
+requires-python = ">=3.10"
+dependencies = [
+    "trajectorykit>=0.1.0",
+    "psycopg2-binary>=2.9",
+    "python-dotenv>=1.0",
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "trafilatura>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+bl-research = "boundary_layer_research.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

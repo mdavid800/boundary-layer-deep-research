@@ -1,0 +1,51 @@
+# TrajectoryKit configuration — CLOUD (OpenRouter)
+# Uses OpenRouter API with cloud models — no local GPU required.
+#
+# Requires: OPENROUTER_API_KEY env var (or OPENAI_API_KEY)
+#
+# Usage:
+#   bl-research single 42                           # default (cloud)
+#   bl-research single 42 --provider openrouter     # explicit
+#   bl-research single 42 --provider local          # switch to local LLM
+#
+# To use a local model instead, see configs/wind_farm_research_local.yaml
+
+model:
+  name: "google/gemini-3.1-flash-lite-preview"
+  api_url: "https://openrouter.ai/api/v1"
+
+agent:
+  max_recursion_depth: 1
+  sub_agent_turn_budget: 10
+
+prompts:
+  orchestrator: "prompts/orchestrator.md"
+  worker: "prompts/worker.md"
+
+model_profiles:
+  "google/gemini-3.1-flash-lite-preview":
+    context_window: 1048576
+    supports_reasoning_effort: true
+    default_reasoning_effort: "medium"
+    default_temperature: 1.0
+
+  "google/gemini-2.5-flash":
+    context_window: 131072
+    supports_reasoning_effort: true
+    default_reasoning_effort: "medium"
+    default_temperature: 1.0
+
+  "google/gemini-2.5-flash-lite-preview":
+    context_window: 131072
+    supports_reasoning_effort: true
+    default_reasoning_effort: "medium"
+    default_temperature: 1.0
+
+default_profile:
+  context_window: 32768
+  supports_reasoning_effort: false
+  default_temperature: 0.7
+
+eval:
+  turn_length: 16
+  reasoning_effort: "medium"
