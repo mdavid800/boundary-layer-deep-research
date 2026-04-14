@@ -21,7 +21,7 @@ You receive a seed record from a wind energy database (EMODnet + EuroWindWakes).
 
 - **offshore_wind**: Confirmed offshore wind farm (any status from concept to fully commissioned)
 - **tidal**: Tidal stream or tidal range energy project (e.g., MeyGen, Brims Tidal Array)
-- **development_zone**: A lease area or zone without a specific named project (e.g., "Islay Demo Zone", "North Devon Demo Zone")
+- **development_zone**: A lease area or zone without a specific named project (e.g., "Islay Demo Zone", "North Devon Demo Zone", E1). 
 - **other**: Met masts, wave energy, onshore wind, or unidentifiable assets
 
 ## Status Mapping
