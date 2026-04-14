@@ -312,8 +312,48 @@ def test_make_duckduckgo_search_includes_fallback_warning(monkeypatch):
     )
 
 
+def test_make_serpapi_search_formats_results(monkeypatch):
+    monkeypatch.setenv("SERPAPI_API_KEY", "test-key")
+    monkeypatch.setattr(
+        "boundary_layer_research.runner._search_serpapi_results",
+        lambda q, num_results, api_key, config=None: [
+            {
+                "title": "Seagreen offshore wind farm",
+                "url": "https://example.com/seagreen",
+                "snippet": "Official project page.",
+            }
+        ],
+    )
+
+    search = runner._make_serpapi_search()
+    result = search("seagreen", 5)
+
+    assert result.startswith("Search backend: SerpAPI (google)")
+    assert "https://example.com/seagreen" in result
+
+
+def test_make_serpapi_search_falls_back_when_key_missing(monkeypatch):
+    monkeypatch.delenv("RESEARCH_SERPAPI_API_KEY", raising=False)
+    monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.delenv("SERP_API_KEY", raising=False)
+    captured: dict[str, str | None] = {}
+
+    def _fake_resolve(config=None, *, provider="auto", note=None):
+        captured["note"] = note
+        return (lambda q, num_results=10: f"fallback|{q}|{num_results}"), "DuckDuckGo HTML"
+
+    monkeypatch.setattr("boundary_layer_research.runner._resolve_non_serp_search_fn", _fake_resolve)
+
+    search = runner._make_serpapi_search({"search": {"provider": "serpapi"}})
+
+    assert search("beatrice", 3) == "fallback|beatrice|3"
+    assert captured["note"] is not None
+    assert "api key is not configured" in captured["note"].lower()
+
+
 def test_resolve_search_fn_falls_back_when_configured_searxng_is_down(monkeypatch):
     monkeypatch.delenv("SERP_API_KEY", raising=False)
+    monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
     monkeypatch.setenv("SEARXNG_URL", "http://localhost:8888")
     monkeypatch.setattr("boundary_layer_research.runner._searxng_is_available", lambda base_url: False)
 
@@ -321,6 +361,48 @@ def test_resolve_search_fn_falls_back_when_configured_searxng_is_down(monkeypatc
 
     assert label == "DuckDuckGo HTML"
     assert callable(search_fn)
+
+
+def test_resolve_search_fn_prefers_serpapi_when_configured_key_env_is_set(monkeypatch):
+    monkeypatch.delenv("RESEARCH_SERPAPI_API_KEY", raising=False)
+    monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.delenv("SERP_API_KEY", raising=False)
+    monkeypatch.setenv("CUSTOM_SERPAPI_KEY", "custom-key")
+    sentinel = object()
+    monkeypatch.setattr("boundary_layer_research.runner._make_serpapi_search", lambda config=None, note=None: sentinel)
+
+    search_fn, label = _resolve_search_fn(
+        {
+            "search": {
+                "provider": "serpapi",
+                "serpapi": {"api_key_env": "CUSTOM_SERPAPI_KEY"},
+            }
+        }
+    )
+
+    assert search_fn is sentinel
+    assert label == "SerpAPI (google)"
+
+
+def test_resolve_search_fn_serpapi_without_key_uses_fallback(monkeypatch):
+    monkeypatch.delenv("RESEARCH_SERPAPI_API_KEY", raising=False)
+    monkeypatch.delenv("SERPAPI_API_KEY", raising=False)
+    monkeypatch.delenv("SERP_API_KEY", raising=False)
+    sentinel = object()
+    captured: dict[str, str | None] = {}
+
+    def _fake_resolve(config=None, *, provider="auto", note=None):
+        captured["note"] = note
+        return sentinel, "DuckDuckGo HTML"
+
+    monkeypatch.setattr("boundary_layer_research.runner._resolve_non_serp_search_fn", _fake_resolve)
+
+    search_fn, label = _resolve_search_fn({"search": {"provider": "serpapi"}})
+
+    assert search_fn is sentinel
+    assert label == "DuckDuckGo HTML"
+    assert captured["note"] is not None
+    assert "no serpapi api key" in captured["note"].lower()
 
 
 def test_maybe_save_trace_falls_back_to_utf8_export(tmp_path, monkeypatch):

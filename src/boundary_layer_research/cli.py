@@ -16,6 +16,13 @@ if sys.stdout.encoding and sys.stdout.encoding.lower().replace("-", "") != "utf8
 from boundary_layer_research.runner import run_batch, run_research
 
 
+def _configure_library_logging(verbose: bool) -> None:
+    """Keep verbose project logs without emitting raw third-party HTTP debug URLs."""
+    http_library_level = logging.INFO if verbose else logging.WARNING
+    logging.getLogger("urllib3").setLevel(http_library_level)
+    logging.getLogger("urllib3.connectionpool").setLevel(http_library_level)
+
+
 @click.group()
 @click.option("--verbose", "-v", is_flag=True, help="Enable verbose logging.")
 def main(verbose: bool) -> None:
@@ -26,6 +33,7 @@ def main(verbose: bool) -> None:
         format="%(asctime)s %(levelname)-8s %(name)s — %(message)s",
         datefmt="%H:%M:%S",
     )
+    _configure_library_logging(verbose)
 
 
 @main.command()

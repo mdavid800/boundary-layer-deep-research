@@ -9,9 +9,13 @@
 #   bl-research single 42 --provider local          # switch to local LLM
 #
 # To use a local model instead, see configs/wind_farm_research_local.yaml
+#
+# Prompt strategy:
+#   The default runtime now uses a category-based pipeline:
+#   overview → turbine_specs → hub_height → grid_export → synthesis
 
 model:
-  name: "openai/gpt-5.4"
+  name: "deepseek/deepseek-v3.2"
   api_url: "https://openrouter.ai/api/v1"
 
 agent:
@@ -21,6 +25,19 @@ agent:
 prompts:
   orchestrator: "prompts/orchestrator.md"
   worker: "prompts/worker.md"
+
+# Search backend strategy:
+#   auto prefers SerpAPI when SERPAPI_API_KEY (or legacy SERP_API_KEY) is set,
+#   then falls back to SearXNG, DuckDuckGo HTML, and Bing HTML.
+search:
+  provider: "auto"                         # auto | serpapi | searxng | duckduckgo | bing
+  searxng_url: null                        # optional explicit SearXNG URL; env SEARXNG_URL still works
+  serpapi:
+    api_key_env: "SERPAPI_API_KEY"         # provide this env var later; legacy SERP_API_KEY is also supported
+    engine: "google"
+    google_domain: "google.com"
+    hl: "en"
+    gl: null
 
 model_profiles:
   "openai/gpt-5.4":
@@ -64,3 +81,18 @@ eval:
   # attempt_turn_lengths: [16, 20, 24]
   # attempt_temperatures: [1.0, 0.2, 0.2]
   # attempt_max_tokens: [2000, 2400, 2400]
+
+pipeline:
+  categories: ["overview", "turbine_specs", "hub_height", "grid_export"]
+  parallel_cloud_passes: true              # cloud-only: run the independent evidence passes in parallel subprocesses
+  parallel_categories: ["turbine_specs", "hub_height", "grid_export"]
+  parallel_max_workers: 3
+  min_web_fetches:
+    overview: 2
+    turbine_specs: 2
+    hub_height: 2
+    grid_export: 2
+  synthesis_turn_length: 10
+  synthesis_max_tokens: 2400
+  synthesis_temperature: 0.2
+  synthesis_max_attempts: 1

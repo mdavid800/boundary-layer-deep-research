@@ -1,7 +1,8 @@
-"""Build the LLM prompt for wind farm deep research."""
+"""Build LLM prompts for wind farm deep research."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 import json
 
 from boundary_layer_research.seed import ResearchSeed
@@ -40,6 +41,126 @@ OUTPUT_SCHEMA = """\
 }\
 """
 
+FIELD_SCHEMA_SNIPPETS: dict[str, str] = {
+    "status": '"status": "Fully Commissioned" | "Under Construction" | "Pre-Construction" | "Consent Authorised" | "Consent Application Submitted" | "Development Zone / lease area" | "Concept"',
+    "stakeholders": '"stakeholders": ["<Owner Name (XX%)>", ...]',
+    "capacity_mw": '"capacity_mw": <number or null>',
+    "mec_mw": '"mec_mw": <number or null>',
+    "n_turbines": '"n_turbines": <integer or null>',
+    "turbine_model": '"turbine_model": "<string or null>"',
+    "turbine_oem": '"turbine_oem": "<string or null>"',
+    "turbine_rated_power_mw": '"turbine_rated_power_mw": <number or null>',
+    "turbine_rotor_diameter_m": '"turbine_rotor_diameter_m": <number or null>',
+    "hub_height_m": '"hub_height_m": <number or null>',
+    "foundation_type": '"foundation_type": "<string or null>"',
+    "fully_commissioned_date": '"fully_commissioned_date": "<YYYY-MM-DD or null>"',
+}
+
+FIELD_GUIDANCE: dict[str, str] = {
+    "status": 'Map the asset to one canonical status: "Fully Commissioned", "Under Construction", "Pre-Construction", "Consent Authorised", "Consent Application Submitted", "Development Zone / lease area", or "Concept".',
+    "stakeholders": "List current owners / equity partners with percentages where known. Prefer current official ownership sources over older summaries.",
+    "capacity_mw": "Installed or planned site capacity in MW.",
+    "mec_mw": "Maximum export / generating / grid capacity in MW. Prefer regulator, consent, or grid-connection sources.",
+    "n_turbines": "Total number of turbines installed or planned for the in-scope asset.",
+    "turbine_model": 'Turbine model designation such as "V164-10.0 MW".',
+    "turbine_oem": 'Turbine manufacturer such as "Vestas" or "Siemens Gamesa".',
+    "turbine_rated_power_mw": "Rated power per turbine in MW.",
+    "turbine_rotor_diameter_m": "Rotor diameter in metres. Prefer OEM or specification sources.",
+    "hub_height_m": "Hub height in metres above sea level. Prefer OEM or specification sources and avoid copying the seed without web confirmation.",
+    "foundation_type": 'Foundation technology such as "jacket", "monopile", or "floating semi-submersible".',
+    "fully_commissioned_date": "Use ISO format YYYY-MM-DD when the full project became fully operational.",
+}
+
+ISSUE_GUIDANCE = """\
+Issue codes:
+- "non_offshore_wind_asset" — asset is not offshore wind
+- "value_mismatch" — database value differs from verified value
+- "missing_value" — field could not be verified
+- "low_confidence" — evidence is weak or conflicting
+- "source_not_accessible" — relevant sources could not be accessed\
+"""
+
+
+@dataclass(frozen=True)
+class CategoryDefinition:
+    name: str
+    title: str
+    field_names: tuple[str, ...]
+    purpose: str
+    source_priority: str
+    search_guidance: tuple[str, ...]
+    include_classification: bool = False
+    include_recent_developments: bool = False
+
+
+CATEGORY_DEFINITIONS: dict[str, CategoryDefinition] = {
+    "overview": CategoryDefinition(
+        name="overview",
+        title="General overview",
+        field_names=(
+            "status",
+            "stakeholders",
+            "capacity_mw",
+            "n_turbines",
+            "foundation_type",
+            "fully_commissioned_date",
+        ),
+        purpose=(
+            "Verify whether the asset is an offshore wind farm and establish the main project facts: status, "
+            "current ownership, overall capacity, turbine count, foundation type, commissioning date, and recent developments."
+        ),
+        source_priority=(
+            "Prefer the official project/developer/operator site first, then recent owner press releases and regulator sources."
+        ),
+        search_guidance=(
+            'Search for the project official website, current ownership / equity stake, and an operational or commissioning announcement.',
+            "Use at least one recent ownership source when stakeholders have changed recently.",
+        ),
+        include_classification=True,
+        include_recent_developments=True,
+    ),
+    "turbine_specs": CategoryDefinition(
+        name="turbine_specs",
+        title="Turbine specifications",
+        field_names=(
+            "turbine_model",
+            "turbine_oem",
+            "turbine_rated_power_mw",
+            "turbine_rotor_diameter_m",
+        ),
+        purpose="Verify the turbine model and core specification values used at the project.",
+        source_priority="Prefer OEM product / launch / specification pages, then official project pages that name the turbine.",
+        search_guidance=(
+            "Search for the exact turbine model used by the project before looking up OEM specifications.",
+            "Fetch at least one OEM page when available.",
+        ),
+    ),
+    "hub_height": CategoryDefinition(
+        name="hub_height",
+        title="Hub height",
+        field_names=("hub_height_m",),
+        purpose="Verify hub height only. This field is difficult and should be isolated from the broader project summary.",
+        source_priority="Prefer OEM product pages, technical specification pages, or authoritative turbine databases over generic summaries.",
+        search_guidance=(
+            "Use targeted queries combining the project name and turbine model with hub height terms.",
+            "Do not reuse rotor diameter or rated power sources unless they also explicitly state hub height.",
+        ),
+    ),
+    "grid_export": CategoryDefinition(
+        name="grid_export",
+        title="Grid export / MEC",
+        field_names=("mec_mw",),
+        purpose="Verify maximum export / generating capacity only.",
+        source_priority="Prefer regulator, consent-order, planning, marine licensing, or grid-connection sources first.",
+        search_guidance=(
+            'Search for "maximum export capacity", "maximum generating capacity", "MEC", and consent / variation documents.',
+            "If the source is consent-based rather than an operational fact, say so in issues.",
+        ),
+    ),
+}
+
+CATEGORY_ORDER: tuple[str, ...] = tuple(CATEGORY_DEFINITIONS.keys())
+
 
 def _serialize_seed(seed: ResearchSeed, *, compact: bool = False) -> dict:
     """Serialize the seed record for prompt use, omitting bulky geometry from prompts."""
@@ -50,13 +171,193 @@ def _serialize_seed(seed: ResearchSeed, *, compact: bool = False) -> dict:
     return payload
 
 
+def _serialize_compact_context(context: object) -> str:
+    """Serialize optional known-context JSON compactly for prompt use."""
+    if not isinstance(context, dict) or not context:
+        return ""
+    return json.dumps(context, indent=2, default=str)
+
+
+def _render_verified_fields_schema(field_names: tuple[str, ...]) -> str:
+    lines = [f"    {FIELD_SCHEMA_SNIPPETS[field_name]}" for field_name in field_names]
+    return "\n".join(lines)
+
+
+def _render_field_guidance(field_names: tuple[str, ...]) -> str:
+    return "\n".join(f"- **{field_name}**: {FIELD_GUIDANCE[field_name]}" for field_name in field_names)
+
+
+def _build_category_output_schema(category: CategoryDefinition) -> str:
+    parts = ["{", '  "verification_summary": "<1-2 sentence category summary>",']
+    if category.include_classification:
+        parts.append('  "classification": "offshore_wind" | "tidal" | "development_zone" | "other",')
+    parts.extend(
+        [
+            "  \"verified_fields\": {",
+            _render_verified_fields_schema(category.field_names),
+            "  },",
+            "  \"field_sources\": {",
+            '    "<field_name>": ["<url>", ...]',
+            "  },",
+            "  \"issues\": [",
+            '    {"code": "<issue_code>", "field": "<field_name>", "description": "<explanation>"}',
+            "  ],",
+        ]
+    )
+    if category.include_recent_developments:
+        parts.extend(
+            [
+                '  "recent_developments": [',
+                '    {"title": "<headline>", "date": "<YYYY-MM-DD or null>", "summary": "<1-2 sentences>", "source_url": "<url>"}',
+                "  ],",
+            ]
+        )
+    parts.extend(
+        [
+            '  "source_urls": ["<url>", ...]',
+            "}",
+        ]
+    )
+    return "\n".join(parts)
+
+
+def build_category_prompt(
+    seed: ResearchSeed,
+    category_name: str,
+    *,
+    known_context: dict | None = None,
+    extra_instructions: str | None = None,
+    compact_seed: bool = True,
+) -> str:
+    """Construct a compact category-specific verification prompt."""
+    category = CATEGORY_DEFINITIONS[category_name]
+    seed_json = json.dumps(_serialize_seed(seed, compact=compact_seed), indent=2, default=str)
+    context_json = _serialize_compact_context(known_context)
+    extra_block = ""
+    if isinstance(extra_instructions, str) and extra_instructions.strip():
+        extra_block = f"## Additional Guidance\n\n{extra_instructions.strip()}\n\n"
+
+    context_block = ""
+    if context_json:
+        context_block = (
+            "## Known context from earlier passes\n\n"
+            "Use this as helpful context, but still verify this category with web evidence instead of copying it blindly.\n\n"
+            f"{context_json}\n\n"
+        )
+
+    guidance = "\n".join(f"{index + 1}. {line}" for index, line in enumerate(category.search_guidance))
+    classification_guidance = ""
+    if category.include_classification:
+        classification_guidance = "\n- **classification**: Confirm whether this is offshore wind, tidal, a development zone, or other."
+    recent_developments_guidance = ""
+    if category.include_recent_developments:
+        recent_developments_guidance = (
+            "\n- **recent_developments**: Include up to 3 updates from the last 24 months with dates and source URLs."
+        )
+    return f"""You are verifying one category of an offshore wind farm research report using web sources.
+
+Category: **{category.title}**
+
+Your job in this pass is to verify ONLY the in-scope fields for this category, gather web-backed sources for them, and report any issues. Do not try to complete the whole wind farm report in this pass.
+
+## Category purpose
+
+{category.purpose}
+
+## In-scope fields
+
+{_render_field_guidance(category.field_names)}
+{classification_guidance}{recent_developments_guidance}
+
+## Output JSON Schema
+
+{_build_category_output_schema(category)}
+
+{extra_block}## Mandatory rules
+
+1. You MUST call `search_web` before citing source URLs.
+2. You MUST call `fetch_webpage` on at least 2 relevant pages, including at least 1 official/OEM/regulator page where applicable, before returning JSON.
+3. Only populate the in-scope fields for this category. Leave out-of-scope fields out of the JSON entirely.
+4. Every non-null in-scope field must have supporting web URLs in `field_sources`.
+5. If a field cannot be verified, set it to `null` (or omit it for lists only when truly empty) and add a `missing_value`, `low_confidence`, or `source_not_accessible` issue.
+6. Do not copy from the seed record without web confirmation.
+
+## Source priority
+
+{category.source_priority}
+
+## Search guidance
+
+{guidance}
+
+## Issue handling
+
+{ISSUE_GUIDANCE}
+
+{context_block}## Seed Record
+
+{seed_json}
+
+Return ONLY the JSON object. No markdown fences, no extra text.
+"""
+
+
+def build_synthesis_prompt(
+    seed: ResearchSeed,
+    *,
+    merged_candidate: dict,
+    pass_summaries: dict[str, str] | None = None,
+    extra_instructions: str | None = None,
+) -> str:
+    """Construct the compact final synthesis prompt from category outputs."""
+    seed_json = json.dumps(_serialize_seed(seed, compact=True), indent=2, default=str)
+    candidate_json = json.dumps(merged_candidate, indent=2, default=str)
+    summaries_json = json.dumps(pass_summaries or {}, indent=2, default=str)
+    extra_block = ""
+    if isinstance(extra_instructions, str) and extra_instructions.strip():
+        extra_block = f"## Additional Guidance\n\n{extra_instructions.strip()}\n\n"
+
+    return f"""You are performing the final synthesis pass for an offshore wind farm verification report.
+
+The earlier category passes already searched the web and gathered evidence. Your job is to turn the merged category outputs into the final report JSON.
+
+## Final output schema
+
+{OUTPUT_SCHEMA}
+
+{extra_block}## Synthesis rules
+
+1. Use the merged category candidate as your source of truth for `verified_fields`, `field_sources`, and `source_urls`.
+2. Do not invent new URLs or new verified values that are not supported by the merged candidate.
+3. Keep unsupported fields null.
+4. Write a clean final `verification_summary`, choose the best `classification`, and set `confidence` based on the strength of the provided evidence.
+5. Preserve or clarify issues when values are weak, conflicting, or differ from the seed record.
+6. Use `recent_developments` only from the supplied candidate / summaries. Focus on the last 24 months.
+7. Avoid additional tool use unless the supplied category outputs are genuinely inconsistent. Prefer synthesis over new searching.
+
+## Category summaries
+
+{summaries_json}
+
+## Merged candidate
+
+{candidate_json}
+
+## Seed Record
+
+{seed_json}
+
+Return ONLY the JSON object. No markdown fences, no extra text.
+"""
+
+
 def build_prompt(
     seed: ResearchSeed,
     *,
     compact_seed: bool = False,
     extra_instructions: str | None = None,
 ) -> str:
-    """Construct the full research prompt from a wind farm seed record."""
+    """Construct the legacy monolithic research prompt from a wind farm seed record."""
     seed_json = json.dumps(_serialize_seed(seed, compact=compact_seed), indent=2, default=str)
     retry_guidance = ""
     if isinstance(extra_instructions, str) and extra_instructions.strip():

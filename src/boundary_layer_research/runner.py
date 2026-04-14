@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import contextmanager
 import base64
 from dataclasses import dataclass, field
@@ -9,18 +10,25 @@ from datetime import datetime, timedelta, timezone
 import inspect
 import json
 import logging
+import multiprocessing as mp
 import os
 import re
 import shutil
 import time
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Callable, Iterator
 from urllib.parse import parse_qs, unquote, urlparse
 
 import yaml
 from dotenv import load_dotenv
 
-from boundary_layer_research.prompt import build_prompt
+from boundary_layer_research.prompt import (
+    CATEGORY_DEFINITIONS,
+    CATEGORY_ORDER,
+    build_category_prompt,
+    build_synthesis_prompt,
+)
 from boundary_layer_research.schema import (
     DeepResearchIssue,
     ResearchEvidence,
@@ -67,6 +75,8 @@ _FIELD_LABELS = {
     "foundation_type": "foundation type",
     "fully_commissioned_date": "fully commissioned date",
 }
+_VALID_SEARCH_PROVIDERS = {"auto", "serpapi", "searxng", "duckduckgo", "bing"}
+_SEARCH_USER_AGENT = "Mozilla/5.0 (compatible; BoundaryLayerResearch/1.0)"
 
 
 @dataclass
@@ -97,6 +107,15 @@ class QualityAuditResult:
 def _audit_score(audit: QualityAuditResult) -> tuple[int, int]:
     """Return a sortable quality score where fewer findings is better."""
     return (len(audit.blocking_findings), len(audit.warning_findings))
+
+
+@dataclass
+class PassArtifact:
+    name: str
+    report: WindFarmResearchReport
+    trace: Any | None = None
+    trace_path: str | None = None
+    evidence: ResearchEvidence = field(default_factory=ResearchEvidence)
 
 # Recognised provider aliases → config file
 PROVIDER_CONFIGS: dict[str, Path] = {
@@ -141,6 +160,83 @@ def _get_model_config(config: dict) -> dict[str, Any]:
     if isinstance(model_cfg, dict):
         return model_cfg
     return {}
+
+
+def _get_search_config(config: dict | None) -> dict[str, Any]:
+    """Return the search section from config when present."""
+    if isinstance(config, dict):
+        search_cfg = config.get("search")
+        if isinstance(search_cfg, dict):
+            return search_cfg
+    return {}
+
+
+def _get_serpapi_config(config: dict | None) -> dict[str, Any]:
+    """Return the SerpAPI subsection from config when present."""
+    serpapi_cfg = _get_search_config(config).get("serpapi")
+    if isinstance(serpapi_cfg, dict):
+        return serpapi_cfg
+    return {}
+
+
+def _append_search_note(note: str | None, extra: str | None) -> str | None:
+    """Combine search warning notes into one trace-visible sentence."""
+    parts = [
+        value.strip()
+        for value in (note, extra)
+        if isinstance(value, str) and value.strip()
+    ]
+    if not parts:
+        return None
+    return " ".join(parts)
+
+
+def _resolve_search_provider(config: dict | None = None) -> str:
+    """Resolve the preferred search backend from config or environment."""
+    configured = _get_search_config(config).get("provider")
+    env_value = os.environ.get("RESEARCH_SEARCH_PROVIDER")
+
+    for candidate in (configured, env_value):
+        if not isinstance(candidate, str) or not candidate.strip():
+            continue
+        normalized = candidate.strip().lower()
+        if normalized in _VALID_SEARCH_PROVIDERS:
+            return normalized
+        logger.warning("Unknown search provider %r, falling back to auto", candidate)
+        break
+    return "auto"
+
+
+def _resolve_searxng_url(config: dict | None = None) -> str | None:
+    """Resolve the preferred SearXNG base URL from config or environment."""
+    configured = _get_search_config(config).get("searxng_url")
+    if isinstance(configured, str) and configured.strip():
+        return configured.strip()
+
+    env_value = os.environ.get("SEARXNG_URL")
+    if isinstance(env_value, str) and env_value.strip():
+        return env_value.strip()
+    return None
+
+
+def _resolve_serpapi_api_key(config: dict | None = None) -> str | None:
+    """Resolve the SerpAPI key from configured env names without storing secrets in YAML."""
+    env_names: list[str] = []
+    configured_env_name = _get_serpapi_config(config).get("api_key_env")
+    if isinstance(configured_env_name, str) and configured_env_name.strip():
+        env_names.append(configured_env_name.strip())
+    env_names.extend(["RESEARCH_SERPAPI_API_KEY", "SERPAPI_API_KEY", "SERP_API_KEY"])
+
+    seen: set[str] = set()
+    for env_name in env_names:
+        normalized = env_name.strip()
+        if not normalized or normalized in seen:
+            continue
+        seen.add(normalized)
+        value = os.environ.get(normalized)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
 
 
 def _resolve_model_name(config: dict) -> str:
@@ -361,7 +457,7 @@ def _format_search_results(
     return "\n".join(lines)
 
 
-def _make_searxng_search(base_url: str) -> Callable[[str, int], str]:
+def _make_searxng_search(base_url: str, note: str | None = None) -> Callable[[str, int], str]:
     """Create a SearXNG-backed search function bound to a validated base URL."""
     normalized_base_url = base_url.rstrip("/")
 
@@ -389,12 +485,14 @@ def _make_searxng_search(base_url: str) -> Callable[[str, int], str]:
                 q,
                 results,
                 backend_label=f"SearXNG ({normalized_base_url})",
+                note=note,
             )
         except Exception as exc:
-            return (
-                f"Search backend: SearXNG ({normalized_base_url})\n"
-                f"SearXNG search error: {exc}"
-            )
+            lines = [f"Search backend: SearXNG ({normalized_base_url})"]
+            if note:
+                lines.append(f"Warning: {note}")
+            lines.append(f"SearXNG search error: {exc}")
+            return "\n".join(lines)
 
     _search.__name__ = "_searxng_search"
     return _search
@@ -571,6 +669,110 @@ def _results_look_relevant(results: list[dict[str, str]]) -> bool:
     return False
 
 
+def _resolve_serpapi_backend_label(config: dict | None = None) -> str:
+    """Return a human-readable backend label for SerpAPI."""
+    engine = _get_serpapi_config(config).get("engine") or "google"
+    if isinstance(engine, str) and engine.strip():
+        return f"SerpAPI ({engine.strip()})"
+    return "SerpAPI"
+
+
+def _parse_serpapi_results(payload: dict[str, Any], num_results: int) -> list[dict[str, str]]:
+    """Extract normalized result rows from SerpAPI search payloads."""
+    combined_results: list[dict[str, Any]] = []
+    for key in ("organic_results", "news_results"):
+        values = payload.get(key)
+        if isinstance(values, list):
+            combined_results.extend(value for value in values if isinstance(value, dict))
+
+    results: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+    for row in combined_results:
+        url = row.get("link") or row.get("url")
+        title = row.get("title")
+        if not isinstance(url, str) or not url.strip():
+            continue
+        if not isinstance(title, str) or not title.strip():
+            continue
+
+        clean_url = url.strip()
+        if clean_url in seen_urls:
+            continue
+
+        snippet = row.get("snippet")
+        if not isinstance(snippet, str) or not snippet.strip():
+            highlights = row.get("snippet_highlighted_words")
+            if isinstance(highlights, list):
+                snippet = "; ".join(
+                    value.strip()
+                    for value in highlights
+                    if isinstance(value, str) and value.strip()
+                )
+        if not isinstance(snippet, str) or not snippet.strip():
+            snippet_parts = [
+                value.strip()
+                for value in (row.get("source"), row.get("date"))
+                if isinstance(value, str) and value.strip()
+            ]
+            snippet = " | ".join(snippet_parts) if snippet_parts else "No snippet"
+
+        seen_urls.add(clean_url)
+        results.append(
+            {
+                "title": title.strip(),
+                "url": clean_url,
+                "snippet": snippet.strip(),
+            }
+        )
+        if len(results) >= num_results:
+            break
+
+    return results
+
+
+def _search_serpapi_results(
+    query: str,
+    num_results: int,
+    *,
+    api_key: str,
+    config: dict | None = None,
+) -> list[dict[str, str]]:
+    """Execute a SerpAPI search and return normalized results."""
+    import requests as _req
+
+    serpapi_cfg = _get_serpapi_config(config)
+    params: dict[str, Any] = {
+        "engine": serpapi_cfg.get("engine") or "google",
+        "q": query,
+        "api_key": api_key,
+        "num": min(max(int(num_results), 1), 10),
+        "hl": serpapi_cfg.get("hl") or "en",
+    }
+
+    google_domain = serpapi_cfg.get("google_domain")
+    if isinstance(google_domain, str) and google_domain.strip():
+        params["google_domain"] = google_domain.strip()
+
+    gl = serpapi_cfg.get("gl")
+    if isinstance(gl, str) and gl.strip():
+        params["gl"] = gl.strip()
+
+    resp = _req.get(
+        "https://serpapi.com/search.json",
+        params=params,
+        timeout=20,
+        headers={"User-Agent": _SEARCH_USER_AGENT},
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+
+    error = payload.get("error")
+    if isinstance(error, str) and error.strip():
+        raise RuntimeError(error.strip())
+
+    return _parse_serpapi_results(payload, min(max(int(num_results), 1), 10))
+
+
 def _search_bing_html(query: str, num_results: int) -> list[dict[str, str]]:
     """Execute a Bing HTML search and return parsed results."""
     import requests as _req
@@ -579,7 +781,7 @@ def _search_bing_html(query: str, num_results: int) -> list[dict[str, str]]:
         "https://www.bing.com/search",
         params={"q": query},
         timeout=20,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; BoundaryLayerResearch/1.0)"},
+        headers={"User-Agent": _SEARCH_USER_AGENT},
     )
     resp.raise_for_status()
     return _parse_bing_html_results(resp.text, min(num_results, 10))
@@ -627,6 +829,16 @@ def _bing_search(q: str, num_results: int = 10, note: str | None = None) -> str:
         return "\n".join(lines)
 
 
+def _make_bing_search(note: str | None = None) -> Callable[[str, int], str]:
+    """Create a Bing-backed search function with an optional trace-visible warning."""
+
+    def _search(q: str, num_results: int = 10) -> str:
+        return _bing_search(q, num_results, note=note)
+
+    _search.__name__ = "_bing_search"
+    return _search
+
+
 def _ddg_search(q: str, num_results: int = 10, note: str | None = None) -> str:
     """Search via DuckDuckGo's HTML endpoint without requiring an extra client library."""
     import requests as _req
@@ -636,7 +848,7 @@ def _ddg_search(q: str, num_results: int = 10, note: str | None = None) -> str:
             "https://html.duckduckgo.com/html/",
             data={"q": q},
             timeout=20,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; BoundaryLayerResearch/1.0)"},
+            headers={"User-Agent": _SEARCH_USER_AGENT},
         )
         resp.raise_for_status()
         results = _parse_duckduckgo_html_results(resp.text, min(num_results, 10))
@@ -670,32 +882,147 @@ def _make_duckduckgo_search(note: str | None = None) -> Callable[[str, int], str
     return _search
 
 
-def _resolve_search_fn():
-    """Pick the best available search backend.
+def _resolve_non_serp_search_fn(
+    config: dict | None = None,
+    *,
+    provider: str = "auto",
+    note: str | None = None,
+) -> tuple[Callable[[str, int], str], str]:
+    """Resolve the best non-SerpAPI backend for this environment."""
+    resolved_provider = provider.lower()
+    if resolved_provider == "bing":
+        return _make_bing_search(note), "Bing HTML"
+    if resolved_provider == "duckduckgo":
+        return _make_duckduckgo_search(note), "DuckDuckGo HTML"
 
-    Priority: SERP_API_KEY (SerpAPI) → SEARXNG_URL (local SearXNG) → DuckDuckGo.
-    Returns (function, label) or (None, None) if nothing is available.
-    """
-    if os.environ.get("SERP_API_KEY"):
-        return None, "serpapi"  # keep trajectorykit's built-in implementation
-
-    configured_searxng = os.environ.get("SEARXNG_URL")
+    configured_searxng = _resolve_searxng_url(config)
     if configured_searxng:
         if _searxng_is_available(configured_searxng):
-            return _make_searxng_search(configured_searxng), f"SearXNG ({configured_searxng})"
+            return _make_searxng_search(configured_searxng, note=note), f"SearXNG ({configured_searxng})"
         warning = (
             f"Configured SearXNG is unavailable at {configured_searxng}; "
             "using DuckDuckGo HTML fallback instead."
         )
         logger.warning(warning)
-        return _make_duckduckgo_search(warning), "DuckDuckGo HTML"
+        return _make_duckduckgo_search(_append_search_note(note, warning)), "DuckDuckGo HTML"
 
     for port in (8888, 8080):
         base_url = f"http://localhost:{port}"
         if _searxng_is_available(base_url):
-            return _make_searxng_search(base_url), f"SearXNG (auto-detected localhost:{port})"
+            return _make_searxng_search(base_url, note=note), f"SearXNG (auto-detected localhost:{port})"
 
-    return _make_duckduckgo_search("No live SearXNG instance detected; using DuckDuckGo HTML fallback."), "DuckDuckGo HTML"
+    fallback_message = "No live SearXNG instance detected; using DuckDuckGo HTML fallback."
+    if resolved_provider == "searxng":
+        logger.warning("Requested SearXNG search backend is unavailable; using DuckDuckGo HTML fallback instead.")
+    return _make_duckduckgo_search(_append_search_note(note, fallback_message)), "DuckDuckGo HTML"
+
+
+def _make_serpapi_search(config: dict | None = None, note: str | None = None) -> Callable[[str, int], str]:
+    """Create a SerpAPI-backed search function with automatic non-auth fallback."""
+    backend_label = _resolve_serpapi_backend_label(config)
+
+    def _search(q: str, num_results: int = 10) -> str:
+        api_key = _resolve_serpapi_api_key(config)
+        if not api_key:
+            warning = "SerpAPI API key is not configured; using the next available search fallback instead."
+            logger.warning(warning)
+            fallback_search, _ = _resolve_non_serp_search_fn(
+                config,
+                provider="auto",
+                note=_append_search_note(note, warning),
+            )
+            return fallback_search(q, num_results)
+
+        try:
+            results = _search_serpapi_results(
+                q,
+                num_results,
+                api_key=api_key,
+                config=config,
+            )
+            search_note = note
+
+            if not _results_look_relevant(results):
+                project_phrase = _extract_project_phrase(q)
+                if project_phrase:
+                    variants = [
+                        f'"{project_phrase}" official website',
+                        f'"{project_phrase}" offshore wind farm',
+                        f'"{project_phrase}"',
+                    ]
+                    seen_variants = {q}
+                    for variant in variants:
+                        if variant in seen_variants:
+                            continue
+                        seen_variants.add(variant)
+                        variant_results = _search_serpapi_results(
+                            variant,
+                            num_results,
+                            api_key=api_key,
+                            config=config,
+                        )
+                        if _results_look_relevant(variant_results):
+                            results = variant_results
+                            normalization_note = (
+                                f"SerpAPI query was normalized to {variant!r} because the original results looked off-topic."
+                            )
+                            search_note = _append_search_note(note, normalization_note)
+                            break
+
+            if results:
+                return _format_search_results(
+                    q,
+                    results,
+                    backend_label=backend_label,
+                    note=search_note,
+                )
+
+            fallback_note = _append_search_note(
+                note,
+                "SerpAPI returned no usable results; using the next available search fallback instead.",
+            )
+        except Exception as exc:
+            logger.warning("SerpAPI search failed for query %r: %s", q, exc)
+            fallback_note = _append_search_note(
+                note,
+                f"SerpAPI search error: {exc}. Using the next available search fallback instead.",
+            )
+
+        fallback_search, _ = _resolve_non_serp_search_fn(
+            config,
+            provider="auto",
+            note=fallback_note,
+        )
+        return fallback_search(q, num_results)
+
+    _search.__name__ = "_serpapi_search"
+    return _search
+
+
+def _resolve_search_fn(config: dict | None = None):
+    """Pick the best available search backend.
+
+    Priority in auto mode: SerpAPI → SearXNG → DuckDuckGo/Bing.
+    The `search.provider` config or `RESEARCH_SEARCH_PROVIDER` env var can force a specific backend.
+    """
+    provider = _resolve_search_provider(config)
+    if provider == "serpapi":
+        if _resolve_serpapi_api_key(config):
+            return _make_serpapi_search(config), _resolve_serpapi_backend_label(config)
+        warning = (
+            "Search provider 'serpapi' was requested but no SerpAPI API key is configured; "
+            "using the next available fallback instead."
+        )
+        logger.warning(warning)
+        return _resolve_non_serp_search_fn(config, provider="auto", note=warning)
+
+    if provider in {"searxng", "duckduckgo", "bing"}:
+        return _resolve_non_serp_search_fn(config, provider=provider)
+
+    if _resolve_serpapi_api_key(config):
+        return _make_serpapi_search(config), _resolve_serpapi_backend_label(config)
+
+    return _resolve_non_serp_search_fn(config, provider="auto")
 
 
 def _resolve_temperature(config: dict, model_name: str) -> float:
@@ -1029,9 +1356,9 @@ def _override_agent_runtime(
 
 
 @contextmanager
-def _patch_custom_tools(tk_tools, tk_agent=None) -> Iterator[None]:
+def _patch_custom_tools(tk_tools, tk_agent=None, config: dict | None = None) -> Iterator[None]:
     """Register repo-specific tool behavior for a single TrajectoryKit dispatch."""
-    search_fn, label = _resolve_search_fn()
+    search_fn, label = _resolve_search_fn(config)
     tools = getattr(tk_tools, "TOOLS", None)
     original_tools = list(tools) if isinstance(tools, list) else None
     original_dispatch = getattr(tk_tools, "dispatch_tool_call", None)
@@ -1051,8 +1378,6 @@ def _patch_custom_tools(tk_tools, tk_agent=None) -> Iterator[None]:
     if search_fn:
         tk_tools.search_web = search_fn
         logger.info("Overrode search_web -> %s", label)
-    elif label == "serpapi":
-        logger.info("Using SerpAPI for search (SERP_API_KEY set)")
     else:
         logger.warning("No search backend available — search_web will fail")
 
@@ -1109,6 +1434,14 @@ def _collect_tool_counts(trace) -> dict[str, int]:
     return counts
 
 
+def _get_tool_arg(tool_call, key: str) -> Any | None:
+    """Read a tool argument from either a dict-backed or object-backed tool call."""
+    tool_args = getattr(tool_call, "tool_args", None)
+    if isinstance(tool_args, dict):
+        return tool_args.get(key)
+    return getattr(tool_args, key, None)
+
+
 def _collect_fetched_urls(trace) -> list[str]:
     seen: set[str] = set()
     fetched_urls: list[str] = []
@@ -1119,10 +1452,7 @@ def _collect_fetched_urls(trace) -> list[str]:
         output = getattr(tool_call, "output", None)
         if not isinstance(output, str) or not output.startswith("Content from "):
             continue
-        tool_args = getattr(tool_call, "tool_args", None)
-        if not isinstance(tool_args, dict):
-            continue
-        url = tool_args.get("url")
+        url = _get_tool_arg(tool_call, "url")
         if not isinstance(url, str):
             continue
         clean_url = url.strip()
@@ -1296,10 +1626,7 @@ def _collect_search_queries(trace) -> list[str]:
     for tool_call in _iter_tool_calls(trace):
         if getattr(tool_call, "tool_name", None) != "search_web":
             continue
-        tool_args = getattr(tool_call, "tool_args", None)
-        if not isinstance(tool_args, dict):
-            continue
-        query = tool_args.get("q")
+        query = _get_tool_arg(tool_call, "q")
         if isinstance(query, str) and query.strip():
             queries.append(" ".join(query.split()))
     return queries
@@ -1697,6 +2024,1155 @@ def _build_evidence(result: dict, trace_path: str | None) -> ResearchEvidence:
     )
 
 
+def _empty_verified_field_value(field_name: str) -> object:
+    """Return the empty/default value for a verified field."""
+    return [] if field_name == "stakeholders" else None
+
+
+def _recompute_report_source_urls(report: WindFarmResearchReport) -> None:
+    """Rebuild source_urls from field sources, recent developments, and existing URLs."""
+    urls: list[str] = list(report.source_urls)
+    for entry in report.field_sources.values():
+        urls.extend(source for source in entry.sources if isinstance(source, str) and _is_web_url(source))
+    for item in report.recent_developments:
+        if isinstance(item.source_url, str) and _is_web_url(item.source_url):
+            urls.append(item.source_url)
+    report.source_urls = _dedupe_web_urls(urls)
+
+
+def _limit_report_to_category(report: WindFarmResearchReport, category_name: str) -> WindFarmResearchReport:
+    """Strip a normalized report down to the fields owned by a single category pass."""
+    category = CATEGORY_DEFINITIONS[category_name]
+    allowed_fields = set(category.field_names)
+
+    for field_name in vars(report.verified_fields):
+        if field_name in allowed_fields:
+            continue
+        setattr(report.verified_fields, field_name, _empty_verified_field_value(field_name))
+        report.field_sources.pop(field_name, None)
+
+    allowed_issue_fields = set(category.field_names)
+    if category.include_classification:
+        allowed_issue_fields.add("classification")
+    if category.include_recent_developments:
+        allowed_issue_fields.add("recent_developments")
+    report.issues = [issue for issue in report.issues if issue.field in allowed_issue_fields]
+
+    if not category.include_classification:
+        report.classification = "other"
+    if not category.include_recent_developments:
+        report.recent_developments = []
+
+    _recompute_report_source_urls(report)
+    return report
+
+
+def _serialize_report_context(report: WindFarmResearchReport, category_name: str) -> dict[str, Any]:
+    """Convert a prior category report into compact JSON context for the next pass."""
+    context: dict[str, Any] = {
+        "verification_summary": report.verification_summary,
+        "verified_fields": {},
+    }
+    for field_name in CATEGORY_DEFINITIONS[category_name].field_names:
+        value = getattr(report.verified_fields, field_name)
+        if field_name == "stakeholders":
+            if value:
+                context["verified_fields"][field_name] = value
+            continue
+        if value is not None:
+            context["verified_fields"][field_name] = value
+
+    if CATEGORY_DEFINITIONS[category_name].include_classification and report.classification != "other":
+        context["classification"] = report.classification
+    if report.recent_developments:
+        context["recent_developments"] = [
+            {
+                "title": item.title,
+                "date": item.date,
+                "summary": item.summary,
+                "source_url": item.source_url,
+            }
+            for item in report.recent_developments[:3]
+        ]
+    if report.source_urls:
+        context["source_urls"] = report.source_urls[:8]
+    if report.issues:
+        context["issues"] = [
+            {
+                "code": issue.code,
+                "field": issue.field,
+                "description": issue.description,
+            }
+            for issue in report.issues[:5]
+        ]
+    return context
+
+
+def _build_known_context(pass_artifacts: dict[str, PassArtifact]) -> dict[str, Any]:
+    """Build compact cross-pass context for the next category prompt."""
+    known_context: dict[str, Any] = {}
+    for category_name in CATEGORY_ORDER:
+        artifact = pass_artifacts.get(category_name)
+        if artifact is None:
+            continue
+        known_context[category_name] = _serialize_report_context(artifact.report, category_name)
+    return known_context
+
+
+def _resolve_pipeline_config(config: dict) -> dict[str, Any]:
+    """Return the category-pipeline config block when present."""
+    pipeline_cfg = config.get("pipeline")
+    if isinstance(pipeline_cfg, dict):
+        return pipeline_cfg
+    return {}
+
+
+def _resolve_pipeline_categories(config: dict) -> list[str]:
+    """Resolve the category pass order from config, falling back to defaults."""
+    pipeline_cfg = _resolve_pipeline_config(config)
+    configured = pipeline_cfg.get("categories")
+    if not isinstance(configured, list):
+        return list(CATEGORY_ORDER)
+
+    categories: list[str] = []
+    for item in configured:
+        if not isinstance(item, str):
+            continue
+        name = item.strip()
+        if name in CATEGORY_DEFINITIONS and name not in categories:
+            categories.append(name)
+    return categories or list(CATEGORY_ORDER)
+
+
+def _resolve_category_min_web_fetches(config: dict, category_name: str) -> int:
+    """Resolve the minimum fetched pages required for a category pass."""
+    pipeline_cfg = _resolve_pipeline_config(config)
+    configured = pipeline_cfg.get("min_web_fetches")
+    if isinstance(configured, dict):
+        value = _coerce_positive_int(configured.get(category_name))
+        if value is not None:
+            return value
+    return _resolve_min_web_fetches(config)
+
+
+def _resolve_synthesis_dispatch_settings(
+    config: dict,
+    model_name: str,
+    *,
+    temperature: float,
+    max_tokens: int,
+) -> dict[str, int | float | str | None]:
+    """Resolve the compact synthesis-pass dispatch settings."""
+    pipeline_cfg = _resolve_pipeline_config(config)
+    turn_length = _coerce_positive_int(pipeline_cfg.get("synthesis_turn_length")) or min(_resolve_turn_length(config), 12)
+    synthesis_temperature = _coerce_float(pipeline_cfg.get("synthesis_temperature"))
+    if synthesis_temperature is None:
+        synthesis_temperature = min(temperature, 0.2)
+    synthesis_max_tokens = _coerce_positive_int(pipeline_cfg.get("synthesis_max_tokens")) or max_tokens
+    synthesis_max_attempts = _coerce_positive_int(pipeline_cfg.get("synthesis_max_attempts")) or 1
+    return {
+        "turn_length": turn_length,
+        "temperature": synthesis_temperature,
+        "max_tokens": synthesis_max_tokens,
+        "max_attempts": synthesis_max_attempts,
+        "reasoning_effort": _resolve_reasoning_effort(config, model_name),
+    }
+
+
+def _make_category_error_report(
+    category_name: str,
+    wf_id: str,
+    model_name: str,
+    message: str,
+    *,
+    evidence: object | None = None,
+) -> WindFarmResearchReport:
+    """Build a category-scoped low-confidence report when a pass fails entirely."""
+    category = CATEGORY_DEFINITIONS[category_name]
+    issue_field = "classification" if category.include_classification else category.field_names[0]
+    report = normalize_report(
+        {
+            "classification": "other",
+            "confidence": "low",
+            "verification_summary": message,
+            "issues": [
+                {
+                    "code": "source_not_accessible",
+                    "field": issue_field,
+                    "description": message,
+                }
+            ],
+            "source_urls": [],
+        },
+        wf_id,
+        model_name=model_name,
+        evidence=evidence,
+    )
+    return _limit_report_to_category(report, category_name)
+
+
+def _audit_category_report(
+    category_name: str,
+    report: WindFarmResearchReport,
+    trace,
+    seed,
+    *,
+    min_fetched_pages: int = 2,
+) -> QualityAuditResult:
+    """Audit one category pass for fetch discipline and per-field source sufficiency."""
+    category = CATEGORY_DEFINITIONS[category_name]
+    audit = QualityAuditResult()
+    fetched_urls = _collect_fetched_urls(trace) if trace is not None else []
+
+    if trace is None or not _has_required_web_verification(trace, min_fetched_pages=min_fetched_pages):
+        audit.findings.append(
+            QualityAuditFinding(
+                code="source_not_accessible",
+                field="classification" if category.include_classification else category.field_names[0],
+                description=(
+                    f"{category.title} completed only {len(fetched_urls)} successful fetch_webpage call(s); "
+                    f"at least {min_fetched_pages} fetched pages are required for this pass."
+                ),
+                retry_guidance=(
+                    "Search again for authoritative pages in this category and fetch at least one official plus one corroborating page."
+                ),
+            )
+        )
+
+    for field_name in category.field_names:
+        value = getattr(report.verified_fields, field_name)
+        has_value = bool(value) if field_name == "stakeholders" else value is not None
+        web_sources = _collect_web_sources_for_field(report, field_name)
+        required_sources = 2 if field_name in _MULTI_SOURCE_REQUIRED_FIELDS else 1
+
+        if has_value and len(web_sources) < required_sources:
+            audit.findings.append(
+                QualityAuditFinding(
+                    code="low_confidence",
+                    field=field_name,
+                    description=(
+                        f"{_humanize_field_name(field_name).capitalize()} has only {len(web_sources)} supporting web source URL. "
+                        f"This pass expects at least {required_sources} corroborating URL(s) when possible."
+                    ),
+                    retry_guidance=_make_field_retry_guidance(field_name, report, seed),
+                )
+            )
+
+        if not has_value and field_name in _TARGETED_SEARCH_FIELDS and trace is not None and not _has_targeted_search(trace, field_name, report, seed):
+            audit.findings.append(
+                QualityAuditFinding(
+                    code="missing_value",
+                    field=field_name,
+                    description=(
+                        f"{_humanize_field_name(field_name).capitalize()} is still missing and no targeted search for that field "
+                        "was observed in this pass."
+                    ),
+                    retry_guidance=_make_field_retry_guidance(field_name, report, seed),
+                )
+            )
+
+    if category.include_recent_developments and report.recent_developments and not any(
+        _is_recent_development_date(item.date) for item in report.recent_developments
+    ):
+        audit.findings.append(
+            QualityAuditFinding(
+                code="low_confidence",
+                field="recent_developments",
+                description="Recent developments were returned for this pass, but none are dated within the last 24 months.",
+                blocking=False,
+                retry_guidance="Refresh recent developments using sources from the last 24 months.",
+            )
+        )
+
+    return audit
+
+
+def _make_category_retry_prompt(
+    category_name: str,
+    audit: QualityAuditResult,
+    trace,
+    report: WindFarmResearchReport | None,
+    seed,
+    *,
+    min_fetched_pages: int = 2,
+) -> str:
+    """Build targeted retry guidance for a category pass."""
+    category = CATEGORY_DEFINITIONS[category_name]
+    fetched_urls = _collect_fetched_urls(trace) if trace is not None else []
+    search_queries = _collect_search_queries(trace) if trace is not None else []
+    lines = [
+        f"IMPORTANT: Retry only the {category.title} category.",
+        "",
+        f"In-scope fields: {', '.join(category.field_names)}.",
+        "Do not try to complete the whole report in this pass.",
+    ]
+
+    if len(fetched_urls) < min_fetched_pages:
+        lines.extend(
+            [
+                "",
+                (
+                    f"You completed {len(fetched_urls)} successful fetch_webpage call(s), but this pass requires at least "
+                    f"{min_fetched_pages}."
+                ),
+                "Fetch an official / OEM / regulator page plus a corroborating source before returning JSON.",
+            ]
+        )
+    if search_queries:
+        lines.append(f"Recent search queries: {'; '.join(search_queries[-3:])}")
+
+    if audit.blocking_findings:
+        lines.extend(["", "Fix these blocking issues before returning JSON:"])
+        for finding in audit.blocking_findings:
+            lines.append(f"- {finding.field}: {finding.description}")
+            if finding.retry_guidance:
+                lines.append(f"  {finding.retry_guidance}")
+
+    if audit.warning_findings:
+        lines.extend(["", "Also improve these non-blocking issues if possible:"])
+        for finding in audit.warning_findings:
+            lines.append(f"- {finding.field}: {finding.description}")
+
+    if report is not None and report.source_urls:
+        lines.append("")
+        lines.append(f"Already cited URLs in this pass: {', '.join(report.source_urls[:6])}")
+    if seed is not None:
+        lines.append("Use the seed only as context. Do not copy values without web confirmation.")
+
+    return "\n".join(lines)
+
+
+def _dedupe_issue_dicts(issues: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Deduplicate issue dicts while preserving order."""
+    seen: set[tuple[str, str, str]] = set()
+    deduped: list[dict[str, str]] = []
+    for issue in issues:
+        key = (issue["code"], issue["field"], issue["description"])
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(issue)
+    return deduped
+
+
+def _dedupe_recent_development_dicts(items: list[dict[str, str | None]]) -> list[dict[str, str | None]]:
+    """Deduplicate recent-development dicts while preserving order."""
+    seen: set[tuple[str, str | None, str]] = set()
+    deduped: list[dict[str, str | None]] = []
+    for item in items:
+        key = (str(item.get("title", "")), item.get("date"), str(item.get("source_url", "")))
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(item)
+    return deduped
+
+
+def _merge_category_reports(
+    pass_artifacts: dict[str, PassArtifact],
+    *,
+    seed,
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Merge category pass reports deterministically into one candidate report payload."""
+    merged_verified_fields: dict[str, Any] = {field_name: _empty_verified_field_value(field_name) for field_name in CATEGORY_DEFINITIONS["overview"].field_names}
+    for field_name in _MULTI_SOURCE_REQUIRED_FIELDS | {"turbine_model", "turbine_oem", "mec_mw", "hub_height_m"}:
+        merged_verified_fields.setdefault(field_name, _empty_verified_field_value(field_name))
+    for field_name in ("turbine_model", "turbine_oem", "turbine_rated_power_mw", "turbine_rotor_diameter_m", "hub_height_m", "mec_mw"):
+        merged_verified_fields.setdefault(field_name, _empty_verified_field_value(field_name))
+
+    merged_field_sources: dict[str, list[str]] = {}
+    merged_issues: list[dict[str, str]] = []
+    merged_recent_developments: list[dict[str, str | None]] = []
+    merged_source_urls: list[str] = []
+    pass_summaries: dict[str, str] = {}
+    classification = "other"
+
+    for category_name in CATEGORY_ORDER:
+        artifact = pass_artifacts.get(category_name)
+        if artifact is None:
+            continue
+        report = artifact.report
+        pass_summaries[category_name] = report.verification_summary
+        category = CATEGORY_DEFINITIONS[category_name]
+
+        if category.include_classification:
+            classification = report.classification
+        if category.include_recent_developments:
+            merged_recent_developments.extend(
+                {
+                    "title": item.title,
+                    "date": item.date,
+                    "summary": item.summary,
+                    "source_url": item.source_url,
+                }
+                for item in report.recent_developments
+            )
+
+        for issue in report.issues:
+            merged_issues.append(
+                {
+                    "code": issue.code,
+                    "field": issue.field,
+                    "description": issue.description,
+                }
+            )
+
+        merged_source_urls.extend(report.source_urls)
+
+        for field_name in category.field_names:
+            value = getattr(report.verified_fields, field_name)
+            if field_name == "stakeholders":
+                if value:
+                    merged_verified_fields[field_name] = list(value)
+            elif value is not None:
+                merged_verified_fields[field_name] = value
+
+            entry = report.field_sources.get(field_name)
+            if entry is not None and entry.sources:
+                merged_field_sources[field_name] = list(entry.sources)
+
+    merged_verified_fields.setdefault("status", None)
+    merged_verified_fields.setdefault("stakeholders", [])
+    merged_verified_fields.setdefault("capacity_mw", None)
+    merged_verified_fields.setdefault("mec_mw", None)
+    merged_verified_fields.setdefault("n_turbines", None)
+    merged_verified_fields.setdefault("turbine_model", None)
+    merged_verified_fields.setdefault("turbine_oem", None)
+    merged_verified_fields.setdefault("turbine_rated_power_mw", None)
+    merged_verified_fields.setdefault("turbine_rotor_diameter_m", None)
+    merged_verified_fields.setdefault("hub_height_m", None)
+    merged_verified_fields.setdefault("foundation_type", None)
+    merged_verified_fields.setdefault("fully_commissioned_date", None)
+
+    summary_lines = [summary for summary in pass_summaries.values() if isinstance(summary, str) and summary.strip()]
+    verification_summary = " ".join(summary_lines[:4]) if summary_lines else f"Category pipeline gathered evidence for {getattr(seed, 'name', 'the wind farm')}."
+
+    return (
+        {
+            "classification": classification,
+            "confidence": "medium",
+            "verification_summary": verification_summary,
+            "verified_fields": merged_verified_fields,
+            "field_sources": {field_name: urls for field_name, urls in merged_field_sources.items() if urls},
+            "issues": _dedupe_issue_dicts(merged_issues),
+            "recent_developments": _dedupe_recent_development_dicts(merged_recent_developments)[:3],
+            "source_urls": _dedupe_web_urls(merged_source_urls),
+        },
+        pass_summaries,
+    )
+
+
+def _trace_tool_call_count(trace) -> int:
+    """Return a total tool-call count for a trace-like object."""
+    return sum(_collect_tool_counts(trace).values())
+
+
+def _combine_traces(pass_artifacts: list[PassArtifact]):
+    """Combine multiple pass traces into one trace-like object for auditing/evidence aggregation."""
+    traces = [artifact.trace for artifact in pass_artifacts if artifact.trace is not None]
+    if not traces:
+        return None
+
+    turns: list[Any] = []
+    started_at: str | None = None
+    total_tool_calls = 0
+    for trace in traces:
+        trace_turns = getattr(trace, "turns", None)
+        if isinstance(trace_turns, list):
+            turns.extend(trace_turns)
+        if started_at is None:
+            candidate = getattr(trace, "started_at", None)
+            if isinstance(candidate, str) and candidate.strip():
+                started_at = candidate
+        total_tool_calls += _trace_tool_call_count(trace)
+
+    return SimpleNamespace(
+        turns=turns,
+        started_at=started_at,
+        total_tool_calls=total_tool_calls,
+        total_tool_calls_recursive=total_tool_calls,
+        compute_recursive_stats=lambda: None,
+    )
+
+
+def _save_trace_bundle(wind_farm_id: str, pass_artifacts: list[PassArtifact], aggregated_evidence: ResearchEvidence) -> str | None:
+    """Persist a trace-bundle manifest that points to all pass-level traces."""
+    if not any(artifact.trace_path for artifact in pass_artifacts):
+        return None
+
+    trace_dir = _resolve_trace_dir()
+    trace_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    bundle_path = trace_dir / f"trace_bundle_{timestamp}_{wind_farm_id}.json"
+    payload = {
+        "wind_farm_id": wind_farm_id,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "passes": [
+            {
+                "name": artifact.name,
+                "trace_path": artifact.trace_path,
+                "tool_call_count": artifact.evidence.tool_call_count,
+                "fetched_urls": artifact.evidence.fetched_urls,
+            }
+            for artifact in pass_artifacts
+        ],
+        "aggregated_evidence": {
+            "tool_call_count": aggregated_evidence.tool_call_count,
+            "fetched_urls": aggregated_evidence.fetched_urls,
+            "trace_created_at": aggregated_evidence.trace_created_at,
+        },
+    }
+    with open(bundle_path, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2, ensure_ascii=False)
+    return _normalize_trace_path(bundle_path, trace_dir)
+
+
+def _compose_final_raw_report(
+    merged_candidate: dict[str, Any],
+    synthesis_report: WindFarmResearchReport | None,
+) -> dict[str, Any]:
+    """Combine deterministic merged category output with synthesis top-level fields."""
+    final_raw = dict(merged_candidate)
+    final_raw["issues"] = list(merged_candidate.get("issues", []))
+    final_raw["recent_developments"] = list(merged_candidate.get("recent_developments", []))
+    final_raw["source_urls"] = list(merged_candidate.get("source_urls", []))
+
+    if synthesis_report is None:
+        final_raw["confidence"] = "low" if final_raw["issues"] else "medium"
+        final_raw["verification_summary"] = final_raw.get(
+            "verification_summary",
+            "Category pipeline produced a deterministic merged report but the final synthesis pass did not return valid JSON.",
+        )
+        return final_raw
+
+    final_raw["classification"] = synthesis_report.classification
+    final_raw["confidence"] = synthesis_report.confidence
+    final_raw["verification_summary"] = synthesis_report.verification_summary
+    final_raw["issues"] = _dedupe_issue_dicts(
+        [
+            *final_raw["issues"],
+            *[
+                {
+                    "code": issue.code,
+                    "field": issue.field,
+                    "description": issue.description,
+                }
+                for issue in synthesis_report.issues
+            ],
+        ]
+    )
+    if synthesis_report.recent_developments:
+        final_raw["recent_developments"] = _dedupe_recent_development_dicts(
+            [
+                {
+                    "title": item.title,
+                    "date": item.date,
+                    "summary": item.summary,
+                    "source_url": item.source_url,
+                }
+                for item in synthesis_report.recent_developments
+            ]
+        )[:3]
+    final_raw["source_urls"] = _dedupe_web_urls([*final_raw["source_urls"], *synthesis_report.source_urls])
+    return final_raw
+
+
+def _run_category_pass(
+    *,
+    category_name: str,
+    seed,
+    wf_id: str,
+    config: dict,
+    model_name: str,
+    attempt_plan: list[dict[str, int | float | str | None]],
+    min_fetched_pages: int,
+    known_context: dict[str, Any],
+    dispatch,
+    tk_agent,
+    tk_tools,
+    api_url: str,
+    api_key: str,
+    verbose: bool,
+) -> PassArtifact:
+    """Execute one category pass with retries and pass-level audit guidance."""
+    active_prompt = build_category_prompt(seed, category_name, known_context=known_context)
+    best_report: WindFarmResearchReport | None = None
+    best_audit: QualityAuditResult | None = None
+    best_trace = None
+    best_trace_path: str | None = None
+    best_evidence = ResearchEvidence()
+
+    for attempt, attempt_cfg in enumerate(attempt_plan, start=1):
+        with _override_agent_runtime(
+            tk_agent,
+            model_name=model_name,
+            api_url=api_url,
+            api_key=api_key,
+        ), _patch_custom_tools(tk_tools, tk_agent=tk_agent, config=config):
+            logger.info(
+                "Dispatching %s category for %s (attempt=%d, turn_length=%d, temperature=%.2f, max_tokens=%d)…",
+                category_name,
+                wf_id,
+                attempt,
+                int(attempt_cfg["turn_length"]),
+                float(attempt_cfg["temperature"]),
+                int(attempt_cfg["max_tokens"]),
+            )
+            result = dispatch(
+                **_build_dispatch_kwargs(
+                    dispatch,
+                    user_input=active_prompt,
+                    turn_length=int(attempt_cfg["turn_length"]),
+                    verbose=verbose,
+                    max_tokens=int(attempt_cfg["max_tokens"]),
+                    temperature=float(attempt_cfg["temperature"]),
+                    reasoning_effort=attempt_cfg.get("reasoning_effort") if isinstance(attempt_cfg.get("reasoning_effort"), str) else None,
+                )
+            )
+
+        trace = result.get("trace")
+        trace_path = _maybe_save_trace(result, f"{wf_id}_{category_name}")
+        evidence = _build_evidence(result, trace_path)
+        raw_response = result.get("final_response", "").strip()
+
+        if not raw_response:
+            if attempt < len(attempt_plan):
+                active_prompt = build_category_prompt(
+                    seed,
+                    category_name,
+                    known_context=known_context,
+                    extra_instructions=(
+                        f"Your previous {CATEGORY_DEFINITIONS[category_name].title} attempt returned no final JSON. "
+                        "Return valid JSON for only this category and complete the required search/fetch plan."
+                    ),
+                )
+                continue
+            break
+
+        try:
+            parsed = _extract_json(raw_response)
+        except json.JSONDecodeError:
+            if attempt < len(attempt_plan):
+                active_prompt = build_category_prompt(
+                    seed,
+                    category_name,
+                    known_context=known_context,
+                    extra_instructions=(
+                        "Your previous response was not valid JSON. Return only the JSON object for this category and do not include prose."
+                    ),
+                )
+                continue
+            break
+
+        candidate_report = _limit_report_to_category(
+            normalize_report(parsed, wf_id, model_name=model_name, evidence=evidence),
+            category_name,
+        )
+        audit = _audit_category_report(
+            category_name,
+            candidate_report,
+            trace,
+            seed,
+            min_fetched_pages=min_fetched_pages,
+        )
+
+        if best_audit is None or _audit_score(audit) < _audit_score(best_audit):
+            best_report = candidate_report
+            best_audit = audit
+            best_trace = trace
+            best_trace_path = trace_path
+            best_evidence = evidence
+
+        logger.info(
+            "Category audit for %s after attempt %d: %d blocking, %d warning.",
+            category_name,
+            attempt,
+            len(audit.blocking_findings),
+            len(audit.warning_findings),
+        )
+
+        if audit.needs_retry() and attempt < len(attempt_plan):
+            active_prompt = build_category_prompt(
+                seed,
+                category_name,
+                known_context=known_context,
+                extra_instructions=_make_category_retry_prompt(
+                    category_name,
+                    audit,
+                    trace,
+                    candidate_report,
+                    seed,
+                    min_fetched_pages=min_fetched_pages,
+                ),
+            )
+            continue
+
+        return PassArtifact(
+            name=category_name,
+            report=_apply_quality_audit(candidate_report, audit),
+            trace=trace,
+            trace_path=trace_path,
+            evidence=evidence,
+        )
+
+    if best_report is not None and best_audit is not None:
+        return PassArtifact(
+            name=category_name,
+            report=_apply_quality_audit(best_report, best_audit),
+            trace=best_trace,
+            trace_path=best_trace_path,
+            evidence=best_evidence,
+        )
+
+    return PassArtifact(
+        name=category_name,
+        report=_make_category_error_report(
+            category_name,
+            wf_id,
+            model_name,
+            f"The {CATEGORY_DEFINITIONS[category_name].title} pass did not return valid JSON.",
+        ),
+        trace=None,
+        trace_path=None,
+        evidence=ResearchEvidence(),
+    )
+
+
+def _run_synthesis_pass(
+    *,
+    seed,
+    wf_id: str,
+    model_name: str,
+    config: dict,
+    temperature: float,
+    max_tokens: int,
+    merged_candidate: dict[str, Any],
+    pass_summaries: dict[str, str],
+    dispatch,
+    tk_agent,
+    tk_tools,
+    api_url: str,
+    api_key: str,
+    verbose: bool,
+) -> PassArtifact | None:
+    """Execute the compact final synthesis pass, falling back to deterministic merge on failure."""
+    settings = _resolve_synthesis_dispatch_settings(config, model_name, temperature=temperature, max_tokens=max_tokens)
+    active_prompt = build_synthesis_prompt(seed, merged_candidate=merged_candidate, pass_summaries=pass_summaries)
+    max_attempts = int(settings["max_attempts"])
+
+    for attempt in range(1, max_attempts + 1):
+        with _override_agent_runtime(
+            tk_agent,
+            model_name=model_name,
+            api_url=api_url,
+            api_key=api_key,
+        ), _patch_custom_tools(tk_tools, tk_agent=tk_agent, config=config):
+            logger.info(
+                "Dispatching synthesis pass for %s (attempt=%d, turn_length=%d, temperature=%.2f, max_tokens=%d)…",
+                wf_id,
+                attempt,
+                int(settings["turn_length"]),
+                float(settings["temperature"]),
+                int(settings["max_tokens"]),
+            )
+            result = dispatch(
+                **_build_dispatch_kwargs(
+                    dispatch,
+                    user_input=active_prompt,
+                    turn_length=int(settings["turn_length"]),
+                    verbose=verbose,
+                    max_tokens=int(settings["max_tokens"]),
+                    temperature=float(settings["temperature"]),
+                    reasoning_effort=settings.get("reasoning_effort") if isinstance(settings.get("reasoning_effort"), str) else None,
+                )
+            )
+
+        trace = result.get("trace")
+        trace_path = _maybe_save_trace(result, f"{wf_id}_synthesis")
+        evidence = _build_evidence(result, trace_path)
+        raw_response = result.get("final_response", "").strip()
+        if not raw_response:
+            if attempt < max_attempts:
+                active_prompt = build_synthesis_prompt(
+                    seed,
+                    merged_candidate=merged_candidate,
+                    pass_summaries=pass_summaries,
+                    extra_instructions="Your previous response returned no final JSON. Return only the final report JSON.",
+                )
+                continue
+            return None
+
+        try:
+            parsed = _extract_json(raw_response)
+        except json.JSONDecodeError:
+            if attempt < max_attempts:
+                active_prompt = build_synthesis_prompt(
+                    seed,
+                    merged_candidate=merged_candidate,
+                    pass_summaries=pass_summaries,
+                    extra_instructions="Your previous synthesis response was not valid JSON. Return only the final JSON object.",
+                )
+                continue
+            return None
+
+        return PassArtifact(
+            name="synthesis",
+            report=normalize_report(parsed, wf_id, model_name=model_name, evidence=evidence),
+            trace=trace,
+            trace_path=trace_path,
+            evidence=evidence,
+        )
+
+    return None
+
+
+def _resolve_parallel_cloud_passes_enabled(config: dict, api_url: str) -> bool:
+    """Return True when cloud category fan-out is enabled for this run."""
+    if _is_local_api_url(api_url):
+        return False
+
+    pipeline_cfg = _resolve_pipeline_config(config)
+    enabled = pipeline_cfg.get("parallel_cloud_passes")
+    if isinstance(enabled, bool):
+        return enabled
+    return True
+
+
+def _resolve_parallel_category_names(config: dict, api_url: str, categories: list[str]) -> list[str]:
+    """Resolve which category names may run in parallel for cloud providers."""
+    if not _resolve_parallel_cloud_passes_enabled(config, api_url):
+        return []
+
+    pipeline_cfg = _resolve_pipeline_config(config)
+    configured = pipeline_cfg.get("parallel_categories")
+    if not isinstance(configured, list):
+        configured = ["turbine_specs", "hub_height", "grid_export"]
+
+    resolved: list[str] = []
+    for item in configured:
+        if not isinstance(item, str):
+            continue
+        name = item.strip()
+        if name in categories and name not in resolved:
+            resolved.append(name)
+    return resolved
+
+
+def _resolve_parallel_max_workers(config: dict, category_count: int) -> int:
+    """Resolve the worker cap for cloud category fan-out."""
+    pipeline_cfg = _resolve_pipeline_config(config)
+    configured = _coerce_positive_int(pipeline_cfg.get("parallel_max_workers")) or 3
+    return max(1, min(configured, category_count))
+
+
+def _import_trajectorykit_runtime():
+    """Import TrajectoryKit runtime modules lazily so workers can do the same."""
+    import trajectorykit.agent as tk_agent  # type: ignore[import-untyped]
+    import trajectorykit.tool_store as tk_tools  # type: ignore[import-untyped]
+    from trajectorykit import dispatch  # type: ignore[import-untyped]
+
+    return dispatch, tk_agent, tk_tools
+
+
+def _trace_payload_from_trace(trace):
+    """Serialize a trace-like object to a plain payload for process handoff."""
+    if trace is None:
+        return None
+    if hasattr(trace, "to_dict"):
+        return trace.to_dict()
+    if isinstance(trace, dict):
+        return trace
+    return json.loads(json.dumps(trace, default=str))
+
+
+def _trace_like_from_payload(payload):
+    """Rebuild a trace-like object from a serialized payload."""
+    if isinstance(payload, dict):
+        return SimpleNamespace(**{key: _trace_like_from_payload(value) for key, value in payload.items()})
+    if isinstance(payload, list):
+        return [_trace_like_from_payload(item) for item in payload]
+    return payload
+
+
+def _serialize_pass_artifact(artifact: PassArtifact) -> dict[str, Any]:
+    """Serialize a pass artifact so it can cross process boundaries safely."""
+    return {
+        "name": artifact.name,
+        "report": artifact.report,
+        "trace_payload": _trace_payload_from_trace(artifact.trace),
+        "trace_path": artifact.trace_path,
+        "evidence": artifact.evidence,
+    }
+
+
+def _deserialize_pass_artifact(payload: dict[str, Any]) -> PassArtifact:
+    """Rehydrate a pass artifact that was produced in another process."""
+    trace_payload = payload.get("trace_payload")
+    trace = _trace_like_from_payload(trace_payload) if trace_payload is not None else None
+
+    evidence = payload.get("evidence")
+    if isinstance(evidence, dict):
+        evidence = ResearchEvidence(**evidence)
+    if not isinstance(evidence, ResearchEvidence):
+        evidence = ResearchEvidence()
+
+    report = payload.get("report")
+    if not isinstance(report, WindFarmResearchReport):
+        raise TypeError("Parallel category worker returned an invalid report payload.")
+
+    trace_path = payload.get("trace_path")
+    if not isinstance(trace_path, str) or not trace_path.strip():
+        trace_path = None
+
+    return PassArtifact(
+        name=str(payload.get("name", "")),
+        report=report,
+        trace=trace,
+        trace_path=trace_path,
+        evidence=evidence,
+    )
+
+
+def _run_category_pass_worker(
+    *,
+    category_name: str,
+    seed,
+    wf_id: str,
+    config: dict,
+    model_name: str,
+    attempt_plan: list[dict[str, int | float | str | None]],
+    min_fetched_pages: int,
+    known_context: dict[str, Any],
+    api_url: str,
+    api_key: str,
+    verbose: bool,
+) -> dict[str, Any]:
+    """Run one category pass in an isolated worker process."""
+    dispatch, tk_agent, tk_tools = _import_trajectorykit_runtime()
+    artifact = _run_category_pass(
+        category_name=category_name,
+        seed=seed,
+        wf_id=wf_id,
+        config=config,
+        model_name=model_name,
+        attempt_plan=attempt_plan,
+        min_fetched_pages=min_fetched_pages,
+        known_context=known_context,
+        dispatch=dispatch,
+        tk_agent=tk_agent,
+        tk_tools=tk_tools,
+        api_url=api_url,
+        api_key=api_key,
+        verbose=verbose,
+    )
+    return _serialize_pass_artifact(artifact)
+
+
+def _run_parallel_category_group(
+    *,
+    category_names: list[str],
+    seed,
+    wf_id: str,
+    config: dict,
+    model_name: str,
+    attempt_plan: list[dict[str, int | float | str | None]],
+    known_context: dict[str, Any],
+    dispatch,
+    tk_agent,
+    tk_tools,
+    api_url: str,
+    api_key: str,
+    verbose: bool,
+) -> dict[str, PassArtifact]:
+    """Run a contiguous cloud-only category group in isolated worker processes."""
+    if len(category_names) <= 1:
+        category_name = category_names[0]
+        return {
+            category_name: _run_category_pass(
+                category_name=category_name,
+                seed=seed,
+                wf_id=wf_id,
+                config=config,
+                model_name=model_name,
+                attempt_plan=attempt_plan,
+                min_fetched_pages=_resolve_category_min_web_fetches(config, category_name),
+                known_context=known_context,
+                dispatch=dispatch,
+                tk_agent=tk_agent,
+                tk_tools=tk_tools,
+                api_url=api_url,
+                api_key=api_key,
+                verbose=verbose,
+            )
+        }
+
+    logger.info(
+        "Running cloud category group in parallel for %s: %s",
+        wf_id,
+        ", ".join(category_names),
+    )
+    results: dict[str, PassArtifact] = {}
+    failed_categories: list[str] = []
+    max_workers = _resolve_parallel_max_workers(config, len(category_names))
+
+    try:
+        with ProcessPoolExecutor(
+            max_workers=max_workers,
+            mp_context=mp.get_context("spawn"),
+        ) as executor:
+            futures = {
+                executor.submit(
+                    _run_category_pass_worker,
+                    category_name=category_name,
+                    seed=seed,
+                    wf_id=wf_id,
+                    config=config,
+                    model_name=model_name,
+                    attempt_plan=attempt_plan,
+                    min_fetched_pages=_resolve_category_min_web_fetches(config, category_name),
+                    known_context=known_context,
+                    api_url=api_url,
+                    api_key=api_key,
+                    verbose=verbose,
+                ): category_name
+                for category_name in category_names
+            }
+
+            for future in as_completed(futures):
+                category_name = futures[future]
+                try:
+                    results[category_name] = _deserialize_pass_artifact(future.result())
+                except Exception as exc:
+                    logger.warning(
+                        "Parallel category %s failed for %s; rerunning sequentially. Error: %s",
+                        category_name,
+                        wf_id,
+                        exc,
+                    )
+                    failed_categories.append(category_name)
+    except Exception as exc:
+        logger.warning(
+            "Cloud parallel category execution could not start for %s; falling back to sequential execution. Error: %s",
+            wf_id,
+            exc,
+        )
+        failed_categories = list(category_names)
+        results = {}
+
+    for category_name in failed_categories:
+        results[category_name] = _run_category_pass(
+            category_name=category_name,
+            seed=seed,
+            wf_id=wf_id,
+            config=config,
+            model_name=model_name,
+            attempt_plan=attempt_plan,
+            min_fetched_pages=_resolve_category_min_web_fetches(config, category_name),
+            known_context=known_context,
+            dispatch=dispatch,
+            tk_agent=tk_agent,
+            tk_tools=tk_tools,
+            api_url=api_url,
+            api_key=api_key,
+            verbose=verbose,
+        )
+
+    return {category_name: results[category_name] for category_name in category_names}
+
+
+def _execute_category_pipeline(
+    *,
+    categories: list[str],
+    seed,
+    wf_id: str,
+    config: dict,
+    model_name: str,
+    attempt_plan: list[dict[str, int | float | str | None]],
+    dispatch,
+    tk_agent,
+    tk_tools,
+    api_url: str,
+    api_key: str,
+    verbose: bool,
+) -> dict[str, PassArtifact]:
+    """Run the category pipeline, using cloud-only process fan-out where configured."""
+    pass_artifacts: dict[str, PassArtifact] = {}
+    parallel_categories = set(_resolve_parallel_category_names(config, api_url, categories))
+
+    index = 0
+    while index < len(categories):
+        category_name = categories[index]
+        if category_name not in parallel_categories:
+            known_context = _build_known_context(pass_artifacts)
+            pass_artifacts[category_name] = _run_category_pass(
+                category_name=category_name,
+                seed=seed,
+                wf_id=wf_id,
+                config=config,
+                model_name=model_name,
+                attempt_plan=attempt_plan,
+                min_fetched_pages=_resolve_category_min_web_fetches(config, category_name),
+                known_context=known_context,
+                dispatch=dispatch,
+                tk_agent=tk_agent,
+                tk_tools=tk_tools,
+                api_url=api_url,
+                api_key=api_key,
+                verbose=verbose,
+            )
+            index += 1
+            continue
+
+        group: list[str] = []
+        while index < len(categories) and categories[index] in parallel_categories:
+            group.append(categories[index])
+            index += 1
+
+        if not group:
+            continue
+
+        known_context = _build_known_context(pass_artifacts)
+        group_artifacts = _run_parallel_category_group(
+            category_names=group,
+            seed=seed,
+            wf_id=wf_id,
+            config=config,
+            model_name=model_name,
+            attempt_plan=attempt_plan,
+            known_context=known_context,
+            dispatch=dispatch,
+            tk_agent=tk_agent,
+            tk_tools=tk_tools,
+            api_url=api_url,
+            api_key=api_key,
+            verbose=verbose,
+        )
+        for grouped_name in group:
+            pass_artifacts[grouped_name] = group_artifacts[grouped_name]
+
+    return pass_artifacts
+
+
+def _build_dry_run_prompts(seed, categories: list[str]) -> dict[str, str]:
+    """Build representative prompts for dry-run output."""
+    prompts = {category_name: build_category_prompt(seed, category_name) for category_name in categories}
+    prompts["synthesis"] = build_synthesis_prompt(
+        seed,
+        merged_candidate={
+            "classification": "other",
+            "confidence": "low",
+            "verification_summary": "",
+            "verified_fields": {},
+            "field_sources": {},
+            "issues": [],
+            "recent_developments": [],
+            "source_urls": [],
+        },
+        pass_summaries={},
+    )
+    return prompts
+
+
 def run_research(
     wind_farm_id: int | str,
     *,
@@ -1731,191 +3207,110 @@ def run_research(
     min_web_fetches = _resolve_min_web_fetches(config)
     wf_id = str(wind_farm_id)
     evidence = ResearchEvidence()
+    categories = _resolve_pipeline_categories(config)
 
     seed = get_research_seed(wind_farm_id)
     if seed is None:
         return make_error_report(wf_id, f"Wind farm {wf_id} not found in database.", model_name)
 
-    prompt = build_prompt(seed)
-
     if dry_run:
-        logger.info("DRY RUN — prompt built for wind farm %s (%d chars)", seed.name, len(prompt))
-        print(prompt)
+        prompts = _build_dry_run_prompts(seed, categories)
+        logger.info("DRY RUN — built %d category/synthesis prompts for wind farm %s", len(prompts), seed.name)
+        print(json.dumps(prompts, indent=2))
         return make_error_report(wf_id, "Dry run — no research performed.", model_name)
 
     try:
-        import trajectorykit.agent as tk_agent  # type: ignore[import-untyped]
-        import trajectorykit.tool_store as tk_tools  # type: ignore[import-untyped]
-        from trajectorykit import dispatch  # type: ignore[import-untyped]
-
+        dispatch, tk_agent, tk_tools = _import_trajectorykit_runtime()
         api_url = _resolve_api_url(config)
         if _is_ollama_api_url(api_url):
             _ensure_ollama_ready(model_name, api_url)
         api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("OPENAI_API_KEY", "")
-        active_prompt = prompt
-        result: dict[str, Any] | None = None
-        report: WindFarmResearchReport | None = None
-        best_candidate_report: WindFarmResearchReport | None = None
-        best_candidate_audit: QualityAuditResult | None = None
+        pass_artifacts = _execute_category_pipeline(
+            categories=categories,
+            seed=seed,
+            wf_id=wf_id,
+            config=config,
+            model_name=model_name,
+            attempt_plan=attempt_plan,
+            dispatch=dispatch,
+            tk_agent=tk_agent,
+            tk_tools=tk_tools,
+            api_url=api_url,
+            api_key=api_key,
+            verbose=verbose,
+        )
 
-        for attempt, attempt_cfg in enumerate(attempt_plan, start=1):
-            active_turn_length = int(attempt_cfg["turn_length"])
-            active_temperature = float(attempt_cfg["temperature"])
-            active_max_tokens = int(attempt_cfg["max_tokens"])
-            reasoning_effort = attempt_cfg.get("reasoning_effort")
+        merged_candidate, pass_summaries = _merge_category_reports(pass_artifacts, seed=seed)
+        synthesis_artifact = _run_synthesis_pass(
+            seed=seed,
+            wf_id=wf_id,
+            model_name=model_name,
+            config=config,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            merged_candidate=merged_candidate,
+            pass_summaries=pass_summaries,
+            dispatch=dispatch,
+            tk_agent=tk_agent,
+            tk_tools=tk_tools,
+            api_url=api_url,
+            api_key=api_key,
+            verbose=verbose,
+        )
 
-            with _override_agent_runtime(
-                tk_agent,
-                model_name=model_name,
-                api_url=api_url,
-                api_key=api_key,
-            ), _patch_custom_tools(tk_tools, tk_agent=tk_agent):
-                logger.info(
-                    (
-                        "Dispatching research for %s (id=%s) via TrajectoryKit [%s, model=%s, attempt=%d, "
-                        "turn_length=%d, temperature=%.2f, max_tokens=%d]…"
-                    ),
-                    seed.name,
-                    wf_id,
-                    resolved_config.name,
-                    model_name,
-                    attempt,
-                    active_turn_length,
-                    active_temperature,
-                    active_max_tokens,
-                )
+        all_artifacts = list(pass_artifacts.values())
+        if synthesis_artifact is not None:
+            all_artifacts.append(synthesis_artifact)
 
-                result = dispatch(
-                    **_build_dispatch_kwargs(
-                        dispatch,
-                        user_input=active_prompt,
-                        turn_length=active_turn_length,
-                        verbose=verbose,
-                        max_tokens=active_max_tokens,
-                        temperature=active_temperature,
-                        reasoning_effort=reasoning_effort if isinstance(reasoning_effort, str) else None,
-                    )
-                )
-
-            trace_path = _maybe_save_trace(result, wf_id)
-            evidence = _build_evidence(result, trace_path)
-            raw_response = result.get("final_response", "").strip()
-            trace = result.get("trace")
-            guidance_report: WindFarmResearchReport | None = None
-
-            if raw_response:
-                try:
-                    guidance_report = normalize_report(
-                        _extract_json(raw_response),
-                        wf_id,
-                        model_name,
-                        seed=seed,
-                        evidence=evidence,
-                    )
-                except json.JSONDecodeError:
-                    guidance_report = None
-
-            if not raw_response:
-                if attempt < len(attempt_plan):
-                    logger.warning(
-                        "Research attempt %d for wind farm %s returned no final response. Retrying.",
-                        attempt,
-                        wf_id,
-                    )
-                    active_prompt = build_prompt(
-                        seed,
-                        compact_seed=True,
-                        extra_instructions=_make_retry_prompt(
-                            trace=trace,
-                            report=guidance_report,
-                            seed=seed,
-                            min_fetched_pages=min_web_fetches,
-                        ),
-                    )
-                    continue
-                if best_candidate_report is not None and best_candidate_audit is not None:
-                    logger.warning(
-                        "Returning the best previously audited draft for wind farm %s after a later retry produced no final response.",
-                        wf_id,
-                    )
-                    report = _apply_quality_audit(best_candidate_report, best_candidate_audit)
-                    break
-                return make_error_report(
-                    wf_id,
-                    "TrajectoryKit returned no final response after attempting required web verification.",
-                    model_name,
-                    evidence=evidence,
-                )
-
-            if trace is None or not _has_required_web_verification(trace):
-                if attempt < len(attempt_plan):
-                    logger.warning(
-                        "Research attempt %d for wind farm %s did not produce any successful page fetches. Retrying.",
-                        attempt,
-                        wf_id,
-                    )
-                    active_prompt = build_prompt(
-                        seed,
-                        compact_seed=True,
-                        extra_instructions=_make_retry_prompt(
-                            trace=trace,
-                            report=guidance_report,
-                            seed=seed,
-                            min_fetched_pages=min_web_fetches,
-                        ),
-                    )
-                    continue
-                if best_candidate_report is not None and best_candidate_audit is not None:
-                    logger.warning(
-                        "Returning the best previously audited draft for wind farm %s after a later retry failed the fetch requirement.",
-                        wf_id,
-                    )
-                    report = _apply_quality_audit(best_candidate_report, best_candidate_audit)
-                    break
-                return make_error_report(
-                    wf_id,
-                    (
-                        "Research completed without using search_web plus enough successful fetch_webpage calls "
-                        f"to satisfy the {min_web_fetches}-page web verification requirement."
-                    ),
-                    model_name,
-                    evidence=evidence,
-                )
-
-            candidate_report = guidance_report or normalize_report(
-                _extract_json(raw_response),
-                wf_id,
-                model_name,
-                seed=seed,
-                evidence=evidence,
+        combined_trace = _combine_traces(all_artifacts)
+        if combined_trace is not None:
+            provisional_evidence = _build_evidence(
+                {"trace": combined_trace, "tool_calls": _trace_tool_call_count(combined_trace)},
+                None,
             )
-            audit = _audit_report(candidate_report, trace, seed, min_fetched_pages=min_web_fetches)
-            if best_candidate_audit is None or _audit_score(audit) < _audit_score(best_candidate_audit):
-                best_candidate_report = candidate_report
-                best_candidate_audit = audit
+            bundle_path = _save_trace_bundle(wf_id, all_artifacts, provisional_evidence)
+            evidence = _build_evidence(
+                {"trace": combined_trace, "tool_calls": _trace_tool_call_count(combined_trace)},
+                bundle_path,
+            )
+        else:
+            evidence = ResearchEvidence()
+
+        final_raw = _compose_final_raw_report(
+            merged_candidate,
+            synthesis_artifact.report if synthesis_artifact is not None else None,
+        )
+        report = normalize_report(
+            final_raw,
+            wf_id,
+            model_name,
+            seed=seed,
+            evidence=evidence,
+        )
+
+        if combined_trace is not None:
+            final_audit = _audit_report(report, combined_trace, seed, min_fetched_pages=min_web_fetches)
             logger.info(
-                "Quality audit for wind farm %s after attempt %d: %d blocking, %d warning. %s",
+                "Final quality audit for wind farm %s: %d blocking, %d warning. %s",
                 wf_id,
-                attempt,
-                len(audit.blocking_findings),
-                len(audit.warning_findings),
-                _format_key_field_metrics(candidate_report),
+                len(final_audit.blocking_findings),
+                len(final_audit.warning_findings),
+                _format_key_field_metrics(report),
             )
-
-            if audit.needs_retry() and attempt < len(attempt_plan):
-                logger.warning(
-                    "Research attempt %d for wind farm %s failed the quality audit. Retrying with targeted verifier guidance.",
-                    attempt,
-                    wf_id,
-                )
-                active_prompt = build_prompt(
-                    seed,
-                    compact_seed=True,
-                    extra_instructions=_make_audit_retry_prompt(candidate_report, audit, seed),
-                )
-                continue
-            report = _apply_quality_audit(candidate_report, audit)
-            break
+            report = _apply_quality_audit(report, final_audit)
+        else:
+            report = _apply_quality_audit(
+                report,
+                QualityAuditResult(
+                    findings=[
+                        QualityAuditFinding(
+                            code="source_not_accessible",
+                            field="classification",
+                            description="Category pipeline completed without any trace evidence to audit.",
+                        )
+                    ]
+                ),
+            )
 
     except ImportError:
         return make_error_report(

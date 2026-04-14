@@ -1,0 +1,1300 @@
+20:23:10 INFO     boundary_layer_research.seed ΓÇö Turbine DB match: 'Seagreen' ΓåÆ 114 turbines, 1 distinct spec(s)
+20:23:10 DEBUG    boundary_layer_research.runner ΓÇö Injected API key auth header for https://openrouter.ai/api/v1
+20:23:10 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+20:23:10 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SerpAPI (google)
+20:23:10 INFO     boundary_layer_research.runner ΓÇö Dispatching overview category for 272 (attempt=1, turn_length=16, temperature=0.70, max_tokens=2000)ΓÇª
+20:23:10 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:23:13 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:23:14 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:23:25 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+Phase+1+Windfarm+offshore+wind+Scotland+official+website&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:23:25 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:23:27 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:23:29 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.seagreenwindenergy.com:443
+20:23:30 DEBUG    urllib3.connectionpool ΓÇö https://www.seagreenwindenergy.com:443 "GET / HTTP/1.1" 200 None
+20:23:30 DEBUG    htmldate.validators ΓÇö minimum date setting: 1995-01-01 00:00:00
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div top of page
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: header None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: main None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: wow-image None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The operational Seagreen Offshore Wind Farm is Scotland's largest, located around 27km from the coast of Angus in the North Sea. Seagreen is also the holder of the record for the world's deepest fixed bottom foundations
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The 114 turbines can provide enough green energy to power more than 1.6 million homes, equivalent to two-thirds of all Scottish homes
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The remaining 36 offshore wind turbines are consented but not yet constructed. The power will be exported to the grid via Cockenzie, East Lothian. Information relating to this connection can be found
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p In January 2022 we submitted a Screening Report to Marine Scotland to increase the size of the 36 consented turbines. You can find out more about this Screening Report by clicking
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: wow-image None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p Quoted 1.6 million homes powered per annum claim based on
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div bottom of page
+20:23:30 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::section][starts-with(@class, "main") or starts-with(@id, "main") or starts-with(@role, "main")])[1]|(.//main)[1]
+20:23:30 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 66.39657214870826
+20:23:30 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 58.160000000000004
+20:23:30 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 49.90801396431342
+20:23:30 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 44.56
+20:23:30 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 23.287292358803988
+20:23:30 DEBUG    trafilatura.external ΓÇö extracted length: 1587 (algorithm) 4939 (extraction)
+20:23:30 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:23:30 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:23:30 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:23:33 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:23:34 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:23:40 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+foundation+type+jacket+monopile&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:23:40 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:23:44 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:23:46 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.offshorewind.biz:443
+20:23:47 DEBUG    urllib3.connectionpool ΓÇö https://www.offshorewind.biz:443 "GET /2022/09/05/seagreen-foundations-installation-passes-halfway-mark/ HTTP/1.1" 200 None
+20:23:47 DEBUG    trafilatura.main_extractor ΓÇö Recovering wild text elements
+20:23:47 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:23:47 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:23:47 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too many links 1.000 for its weight 0.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:23:47 DEBUG    trafilatura.readability_lxml ΓÇö Removed header with score  0.000 and weight -25
+20:23:47 DEBUG    trafilatura.external ΓÇö extracted length: 18 (algorithm) 0 (extraction)
+20:23:47 DEBUG    trafilatura.external ΓÇö using generic algorithm: None
+20:23:47 DEBUG    trafilatura.external ΓÇö unclean document triggering justext examination: None
+20:23:48 DEBUG    trafilatura.core ΓÇö non-clean extracted length: 733 (extraction)
+20:23:48 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:23:48 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:23:50 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:23:52 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:23:58 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+offshore+wind+farm+fully+operational+October+2023+commissioning+date&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:23:58 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:00 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:24:02 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.sse.com:443
+20:24:03 DEBUG    urllib3.connectionpool ΓÇö https://www.sse.com:443 "GET /news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/ HTTP/1.1" 200 None
+20:24:03 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 16/86 ΓÇô short elems/total: 0/1
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p ΓÇ£Delivering on our climate obligations is an absolute priority for the Scottish Government ΓÇô so too is our unwavering commitment to a just transition for workers.
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The first Vestas 10 MW turbine was installed in December 2021, with first power achieved in August 2022 ahead of the installation of the final turbine at the site earlier this summer. Now completed, power from SeagreenΓÇÖs 114 turbines is being exported from the North Sea site via three subsea cables to landfall at Carnoustie, and then through 19km of underground cabling to a new onshore substation at Tealing near Dundee, before being distributed to homes and businesses via the GB power grid.
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:03 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::main or self::section][ contains(@id, "content-main") or contains(@class, "content-main") or contains(@class, "content_main") or contains(@id, "content-body") or contains(@class, "content-body") or contains(@id, "contentBody") or contains(@class, "content__body") or contains(translate(@id, "CM","cm"), "main-content") or contains(translate(@class, "CM","cm"), "main-content") or contains(translate(@class, "CP","cp"), "page-content") or @id="content" or @class="content"])[1]
+20:24:03 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 73.08
+20:24:03 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 68.89999999999999
+20:24:03 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 65.09
+20:24:03 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 54.61
+20:24:03 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 52.56
+20:24:03 DEBUG    trafilatura.readability_lxml ΓÇö Removed 73.080 div with weight 0 cause it has no content.
+20:24:03 DEBUG    trafilatura.external ΓÇö extracted length: 6823 (algorithm) 6846 (extraction)
+20:24:03 DEBUG    trafilatura.external ΓÇö extraction values: 6846 6823 for None
+20:24:03 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:24:03 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:24:03 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:06 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:24:08 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:24:10 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+recent+developments+2024+2025+PTTEP+ownership+change&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:24:10 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:14 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:24:16 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): totalenergies.com:443
+20:24:17 DEBUG    urllib3.connectionpool ΓÇö https://totalenergies.com:443 "GET /news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep HTTP/1.1" 200 None
+20:24:17 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 53/87 ΓÇô short elems/total: 0/4
+20:24:17 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 53/87 ΓÇô short elems/total: 0/4
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p This transaction implies an enterprise value of $4.3 billion (100%), equivalent to a multiple of 13 times the expected average EBITDA over the next 5 years, depending on future market prices.
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p Cautionary Note
+20:24:17 DEBUG    trafilatura.main_extractor ΓÇö (.//article)[1]
+20:24:17 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:24:17 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:24:17 DEBUG    trafilatura.external ΓÇö extracted length: 0 (algorithm) 5273 (extraction)
+20:24:17 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:24:17 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:24:17 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:19 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:24:21 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:24:23 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+foundation+type+jacket+fixed+bottom+world%27s+deepest&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:24:23 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:25 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:24:27 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.sserenewables.com:443
+20:24:28 DEBUG    urllib3.connectionpool ΓÇö https://www.sserenewables.com:443 "GET /news-and-views/2023/04/final-jacket-foundation-installed-on-seagreen/ HTTP/1.1" 200 None
+20:24:28 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 16/72 ΓÇô short elems/total: 0/1
+20:24:28 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:24:28 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:28 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:28 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:28 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:24:28 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::main or self::section][ contains(@id, "content-main") or contains(@class, "content-main") or contains(@class, "content_main") or contains(@id, "content-body") or contains(@class, "content-body") or contains(@id, "contentBody") or contains(@class, "content__body") or contains(translate(@id, "CM","cm"), "main-content") or contains(translate(@class, "CM","cm"), "main-content") or contains(translate(@class, "CP","cp"), "page-content") or @id="content" or @class="content"])[1]
+20:24:28 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 92.73
+20:24:28 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 37.755
+20:24:28 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 32.78
+20:24:28 DEBUG    trafilatura.external ΓÇö extracted length: 3266 (algorithm) 3278 (extraction)
+20:24:28 DEBUG    trafilatura.external ΓÇö extraction values: 3278 3266 for None
+20:24:28 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:24:28 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:24:28 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:31 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:24:33 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:24:35 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+capacity+1075+MW+114+turbines&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:24:35 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:24:38 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:07 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_overview: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+20:25:07 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_overview at artifacts\traces\trace_20260414_202507_386544d1.json
+20:25:07 INFO     boundary_layer_research.runner ΓÇö Category audit for overview after attempt 1: 2 blocking, 1 warning.
+20:25:07 DEBUG    boundary_layer_research.runner ΓÇö Injected API key auth header for https://openrouter.ai/api/v1
+20:25:07 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+20:25:07 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SerpAPI (google)
+20:25:07 INFO     boundary_layer_research.runner ΓÇö Dispatching overview category for 272 (attempt=2, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+20:25:07 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:10 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:11 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:25:13 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+offshore+wind+farm+foundation+type+jacket&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:25:13 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:16 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:18 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:25:19 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+fully+commissioned+date+October+2023&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:25:19 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:23 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:25 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:25:32 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+current+ownership+PTTEP+SSE+TotalEnergies+2024+2025&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:25:32 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:35 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:38 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.sserenewables.com:443
+20:25:39 DEBUG    urllib3.connectionpool ΓÇö https://www.sserenewables.com:443 "GET /offshore-wind/operational-wind-farms/seagreen/ HTTP/1.1" 200 None
+20:25:39 DEBUG    trafilatura.htmlprocessing ΓÇö table link text: 62 / total: 216
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div Wind farm became operational
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div Number of turbines
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div Total operational capacity
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div MW
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p *1.74 million homes powered per annum claim based on
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p *Quoted 2.1 million t/CO2 reductions per annum based on expected annual output against average 448 t/CO2 per GWh for all non-renewable fuels in 2024
+20:25:39 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::section][starts-with(@class, "main") or starts-with(@id, "main") or starts-with(@role, "main")])[1]|(.//main)[1]
+20:25:39 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 40.555
+20:25:39 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 37.07
+20:25:39 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 35.645
+20:25:39 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 33.925
+20:25:39 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 33.545
+20:25:39 DEBUG    trafilatura.external ΓÇö extracted length: 619 (algorithm) 2149 (extraction)
+20:25:39 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:25:39 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:25:39 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:42 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:44 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): en.wikipedia.org:443
+20:25:44 DEBUG    urllib3.connectionpool ΓÇö https://en.wikipedia.org:443 "GET /wiki/Seagreen_Offshore_Wind_Farm HTTP/1.1" 403 2072
+20:25:44 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:47 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:49 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:25:51 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=%22Seagreen%22+%22jacket+foundation%22+world%27s+deepest+fixed+bottom&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:25:51 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:25:54 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:25:57 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.offshorewind.biz:443
+20:25:58 DEBUG    urllib3.connectionpool ΓÇö https://www.offshorewind.biz:443 "GET /2023/04/12/deepest-ever-fixed-bottom-wind-turbine-foundation-stands-offshore-scotland/ HTTP/1.1" 200 None
+20:25:58 DEBUG    trafilatura.main_extractor ΓÇö Recovering wild text elements
+20:25:58 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:25:58 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:25:58 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too many links 1.000 for its weight 0.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:25:58 DEBUG    trafilatura.readability_lxml ΓÇö Removed header with score  0.000 and weight -25
+20:25:58 DEBUG    trafilatura.external ΓÇö extracted length: 18 (algorithm) 0 (extraction)
+20:25:58 DEBUG    trafilatura.external ΓÇö using generic algorithm: None
+20:25:58 DEBUG    trafilatura.external ΓÇö unclean document triggering justext examination: None
+20:25:58 DEBUG    trafilatura.core ΓÇö non-clean extracted length: 733 (extraction)
+20:25:58 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:25:58 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:01 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:03 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:26:05 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+2024+2025+news+update+PTTEP+ownership&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:26:05 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:08 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:11 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): totalenergies.com:443
+20:26:12 DEBUG    urllib3.connectionpool ΓÇö https://totalenergies.com:443 "GET /news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep HTTP/1.1" 200 None
+20:26:12 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 53/87 ΓÇô short elems/total: 0/4
+20:26:12 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 53/87 ΓÇô short elems/total: 0/4
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p This transaction implies an enterprise value of $4.3 billion (100%), equivalent to a multiple of 13 times the expected average EBITDA over the next 5 years, depending on future market prices.
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p Cautionary Note
+20:26:12 DEBUG    trafilatura.main_extractor ΓÇö (.//article)[1]
+20:26:12 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:26:12 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:26:12 DEBUG    trafilatura.external ΓÇö extracted length: 0 (algorithm) 5273 (extraction)
+20:26:12 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:26:12 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:26:12 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:14 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:16 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:26:17 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+wind+farm+capacity+1075+MW+114+turbines&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:26:17 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:19 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:21 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.seagreenwindenergy.com:443
+20:26:22 DEBUG    urllib3.connectionpool ΓÇö https://www.seagreenwindenergy.com:443 "GET / HTTP/1.1" 200 None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div top of page
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: header None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: main None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: wow-image None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The operational Seagreen Offshore Wind Farm is Scotland's largest, located around 27km from the coast of Angus in the North Sea. Seagreen is also the holder of the record for the world's deepest fixed bottom foundations
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The 114 turbines can provide enough green energy to power more than 1.6 million homes, equivalent to two-thirds of all Scottish homes
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The remaining 36 offshore wind turbines are consented but not yet constructed. The power will be exported to the grid via Cockenzie, East Lothian. Information relating to this connection can be found
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p In January 2022 we submitted a Screening Report to Marine Scotland to increase the size of the 36 consented turbines. You can find out more about this Screening Report by clicking
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: wow-image None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p Quoted 1.6 million homes powered per annum claim based on
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div bottom of page
+20:26:22 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::section][starts-with(@class, "main") or starts-with(@id, "main") or starts-with(@role, "main")])[1]|(.//main)[1]
+20:26:22 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 66.39657214870826
+20:26:22 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 58.160000000000004
+20:26:22 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 49.90801396431342
+20:26:22 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 44.56
+20:26:22 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 23.287292358803988
+20:26:22 DEBUG    trafilatura.external ΓÇö extracted length: 1587 (algorithm) 4939 (extraction)
+20:26:22 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:26:22 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:26:22 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:26 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:29 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:26:31 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=2024+Seagreen+wind+farm+news+update&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:26:31 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:36 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:37 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:26:39 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=2025+Seagreen+wind+farm+curtailment+grid+constraints&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:26:39 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:42 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:44 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.agcc.co.uk:443
+20:26:46 DEBUG    urllib3.connectionpool ΓÇö https://www.agcc.co.uk:443 "GET /news-article/cabling-bottlenecks-see-77-of-seagreens-potential-output-curtailed HTTP/1.1" 200 None
+20:26:46 DEBUG    trafilatura.main_extractor ΓÇö Recovering wild text elements
+20:26:46 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: article 50.79
+20:26:46 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 46.580000000000005
+20:26:46 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 32.32
+20:26:46 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: a 26.16
+20:26:46 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 8.379999999999999
+20:26:46 DEBUG    trafilatura.external ΓÇö extracted length: 1361 (algorithm) 0 (extraction)
+20:26:46 DEBUG    trafilatura.external ΓÇö using generic algorithm: None
+20:26:46 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:26:46 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:26:49 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:26:51 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:26:59 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+secures+capacity+2025+T-1+auction&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:26:59 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:27:01 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:27:04 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.seagreenwindenergy.com:443
+20:27:05 DEBUG    urllib3.connectionpool ΓÇö https://www.seagreenwindenergy.com:443 "GET /post/seagreen-secures-capacity-in-2025-26-gb-t-1-auction HTTP/1.1" 200 None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: header None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:06 DEBUG    trafilatura.main_extractor ΓÇö (.//article)[1]
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 section with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 25 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 50 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 50 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 25 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 50 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:27:06 DEBUG    trafilatura.external ΓÇö extracted length: 25 (algorithm) 957 (extraction)
+20:27:06 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:27:06 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:27:06 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:27:08 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:27:45 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_overview: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+20:27:45 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_overview at artifacts\traces\trace_20260414_202745_f7357c13.json
+20:27:45 DEBUG    boundary_layer_research.runner ΓÇö Injected API key auth header for https://openrouter.ai/api/v1
+20:27:45 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+20:27:45 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SerpAPI (google)
+20:27:45 INFO     boundary_layer_research.runner ΓÇö Dispatching overview category for 272 (attempt=3, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+20:27:45 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:27:47 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:27:48 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:27:52 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+Phase+1+Windfarm+official+website+offshore+wind+Scotland&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:27:52 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:27:55 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:27:56 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.seagreenwindenergy.com:443
+20:27:57 DEBUG    urllib3.connectionpool ΓÇö https://www.seagreenwindenergy.com:443 "GET / HTTP/1.1" 200 None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div top of page
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: header None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: main None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: wow-image None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The operational Seagreen Offshore Wind Farm is Scotland's largest, located around 27km from the coast of Angus in the North Sea. Seagreen is also the holder of the record for the world's deepest fixed bottom foundations
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The 114 turbines can provide enough green energy to power more than 1.6 million homes, equivalent to two-thirds of all Scottish homes
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p The remaining 36 offshore wind turbines are consented but not yet constructed. The power will be exported to the grid via Cockenzie, East Lothian. Information relating to this connection can be found
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p In January 2022 we submitted a Screening Report to Marine Scotland to increase the size of the 36 consented turbines. You can find out more about this Screening Report by clicking
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: wow-image None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p Quoted 1.6 million homes powered per annum claim based on
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div bottom of page
+20:27:57 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::section][starts-with(@class, "main") or starts-with(@id, "main") or starts-with(@role, "main")])[1]|(.//main)[1]
+20:27:57 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 66.39657214870826
+20:27:57 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 58.160000000000004
+20:27:57 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 49.90801396431342
+20:27:57 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 44.56
+20:27:57 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 23.287292358803988
+20:27:57 DEBUG    trafilatura.external ΓÇö extracted length: 1587 (algorithm) 4939 (extraction)
+20:27:57 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:27:57 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:27:57 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:01 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:02 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:28:04 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+fully+operational+October+2023+commissioning+date&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:28:04 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:07 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:09 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.sserenewables.com:443
+20:28:10 DEBUG    urllib3.connectionpool ΓÇö https://www.sserenewables.com:443 "GET /news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/ HTTP/1.1" 200 None
+20:28:10 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 16/86 ΓÇô short elems/total: 0/1
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p ΓÇ£Delivering on our climate obligations is an absolute priority for the Scottish Government ΓÇô so too is our unwavering commitment to a just transition for workers.
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:10 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::main or self::section][ contains(@id, "content-main") or contains(@class, "content-main") or contains(@class, "content_main") or contains(@id, "content-body") or contains(@class, "content-body") or contains(@id, "contentBody") or contains(@class, "content__body") or contains(translate(@id, "CM","cm"), "main-content") or contains(translate(@class, "CM","cm"), "main-content") or contains(translate(@class, "CP","cp"), "page-content") or @id="content" or @class="content"])[1]
+20:28:10 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 70.315
+20:28:10 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 69.11999999999999
+20:28:10 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 68.89999999999999
+20:28:10 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 54.61
+20:28:10 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: blockquote 16.0
+20:28:10 DEBUG    trafilatura.readability_lxml ΓÇö Removed 70.315 div with weight 0 cause it has no content.
+20:28:10 DEBUG    trafilatura.external ΓÇö extracted length: 6817 (algorithm) 6838 (extraction)
+20:28:10 DEBUG    trafilatura.external ΓÇö extraction values: 6838 6817 for None
+20:28:10 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:28:10 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:28:10 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:13 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:14 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:28:18 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+foundation+type+jacket+monopile+fixed+bottom+deepest&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:28:18 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:22 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:24 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.offshorewind.biz:443
+20:28:25 DEBUG    urllib3.connectionpool ΓÇö https://www.offshorewind.biz:443 "GET /2023/04/12/deepest-ever-fixed-bottom-wind-turbine-foundation-stands-offshore-scotland/ HTTP/1.1" 200 None
+20:28:25 DEBUG    trafilatura.main_extractor ΓÇö Recovering wild text elements
+20:28:25 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:28:25 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:28:25 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 12/12 ΓÇô short elems/total: 0/1
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too many links 1.000 for its weight 0.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:28:25 DEBUG    trafilatura.readability_lxml ΓÇö Removed header with score  0.000 and weight -25
+20:28:25 DEBUG    trafilatura.external ΓÇö extracted length: 18 (algorithm) 0 (extraction)
+20:28:25 DEBUG    trafilatura.external ΓÇö using generic algorithm: None
+20:28:25 DEBUG    trafilatura.external ΓÇö unclean document triggering justext examination: None
+20:28:25 DEBUG    trafilatura.core ΓÇö non-clean extracted length: 733 (extraction)
+20:28:25 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:28:25 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:28 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:30 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:28:32 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+PTTEP+2024+ownership+stake+acquisition&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:28:32 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:36 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:38 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): totalenergies.com:443
+20:28:39 DEBUG    urllib3.connectionpool ΓÇö https://totalenergies.com:443 "GET /news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep HTTP/1.1" 200 None
+20:28:39 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 53/87 ΓÇô short elems/total: 0/4
+20:28:39 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 53/87 ΓÇô short elems/total: 0/4
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p This transaction implies an enterprise value of $4.3 billion (100%), equivalent to a multiple of 13 times the expected average EBITDA over the next 5 years, depending on future market prices.
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p Cautionary Note
+20:28:39 DEBUG    trafilatura.main_extractor ΓÇö (.//article)[1]
+20:28:39 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:28:39 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:28:39 DEBUG    trafilatura.external ΓÇö extracted length: 0 (algorithm) 5273 (extraction)
+20:28:39 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:28:39 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:28:39 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:41 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:43 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:28:46 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+2024+2025+recent+developments+updates&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:28:46 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:48 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:50 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.sserenewables.com:443
+20:28:51 DEBUG    urllib3.connectionpool ΓÇö https://www.sserenewables.com:443 "GET /offshore-wind/operational-wind-farms/seagreen/ HTTP/1.1" 200 None
+20:28:51 DEBUG    trafilatura.htmlprocessing ΓÇö table link text: 62 / total: 216
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div Wind farm became operational
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div Number of turbines
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div Total operational capacity
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div MW
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p *1.74 million homes powered per annum claim based on
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö extra in p: p *Quoted 2.1 million t/CO2 reductions per annum based on expected annual output against average 448 t/CO2 per GWh for all non-renewable fuels in 2024
+20:28:51 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::section][starts-with(@class, "main") or starts-with(@id, "main") or starts-with(@role, "main")])[1]|(.//main)[1]
+20:28:51 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 40.555
+20:28:51 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 37.07
+20:28:51 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 35.645
+20:28:51 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 33.925
+20:28:51 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 33.545
+20:28:51 DEBUG    trafilatura.external ΓÇö extracted length: 619 (algorithm) 2149 (extraction)
+20:28:51 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:28:51 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:28:51 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:28:54 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:28:56 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:29:00 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=%22Seagreen+secures+capacity%22+2025+T-1+auction&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:29:00 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:29:03 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:29:05 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.seagreenwindenergy.com:443
+20:29:06 DEBUG    urllib3.connectionpool ΓÇö https://www.seagreenwindenergy.com:443 "GET /post/seagreen-secures-capacity-in-2025-26-gb-t-1-auction HTTP/1.1" 200 None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: header None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: section None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:06 DEBUG    trafilatura.main_extractor ΓÇö (.//article)[1]
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Ended up stripping too much - going for a safer parse
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Ruthless and lenient parsing did not work. Returning raw html
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 section with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 25 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 50 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 50 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 25 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 50 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.readability_lxml ΓÇö Removed  0.000 div with weight 0 cause it has too short content length 0 without a single image.
+20:29:06 DEBUG    trafilatura.external ΓÇö extracted length: 25 (algorithm) 957 (extraction)
+20:29:06 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:29:06 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:29:06 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:29:09 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:29:11 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:29:12 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+2024+performance+operations+maintenance&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:29:12 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:29:16 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:29:18 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:29:20 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=Seagreen+jacket+foundations+suction+caisson+technology&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:29:20 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:29:23 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:29:25 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): www.sserenewables.com:443
+20:29:26 DEBUG    urllib3.connectionpool ΓÇö https://www.sserenewables.com:443 "GET /news-and-views/2023/04/final-jacket-foundation-installed-on-seagreen/ HTTP/1.1" 200 None
+20:29:26 DEBUG    trafilatura.htmlprocessing ΓÇö list link text/total: 16/72 ΓÇô short elems/total: 0/1
+20:29:26 DEBUG    trafilatura.main_extractor ΓÇö ['blockquote', 'code', 'del', 'head', 'hi', 'lb', 'list', 'p', 'pre', 'quote', 'ref', 'table', 'td', 'th', 'tr']
+20:29:26 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:26 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:26 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:26 DEBUG    trafilatura.main_extractor ΓÇö discarding element: div None
+20:29:26 DEBUG    trafilatura.main_extractor ΓÇö (.//*[self::article or self::div or self::main or self::section][ contains(@id, "content-main") or contains(@class, "content-main") or contains(@class, "content_main") or contains(@id, "content-body") or contains(@class, "content-body") or contains(@id, "contentBody") or contains(@class, "content__body") or contains(translate(@id, "CM","cm"), "main-content") or contains(translate(@class, "CM","cm"), "main-content") or contains(translate(@class, "CP","cp"), "page-content") or @id="content" or @class="content"])[1]
+20:29:26 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 92.73
+20:29:26 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 37.755
+20:29:26 DEBUG    trafilatura.readability_lxml ΓÇö Top 5: div 32.78
+20:29:26 DEBUG    trafilatura.external ΓÇö extracted length: 3266 (algorithm) 3278 (extraction)
+20:29:26 DEBUG    trafilatura.external ΓÇö extraction values: 3278 3266 for None
+20:29:26 DEBUG    trafilatura.external ΓÇö using custom extraction: None
+20:29:26 DEBUG    trafilatura.core ΓÇö not enough comments: None
+20:29:26 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:29:31 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:29:35 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): serpapi.com:443
+20:29:37 DEBUG    urllib3.connectionpool ΓÇö https://serpapi.com:443 "GET /search.json?engine=google&q=%22Seagreen%22+1075+MW+capacity+114+turbines&api_key=[REDACTED]&num=5&hl=en&google_domain=google.com HTTP/1.1" 200 None
+20:29:37 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:29:42 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:30:14 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_overview: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+20:30:14 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_overview at artifacts\traces\trace_20260414_203014_c4f4f736.json
+20:30:14 INFO     boundary_layer_research.runner ΓÇö Running cloud category group in parallel for 272: turbine_specs, hub_height, grid_export
+trace.save() failed for wind farm 272_hub_height: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+trace.save() failed for wind farm 272_turbine_specs: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+trace.save() failed for wind farm 272_grid_export: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+trace.save() failed for wind farm 272_hub_height: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+trace.save() failed for wind farm 272_turbine_specs: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+trace.save() failed for wind farm 272_grid_export: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+trace.save() failed for wind farm 272_grid_export: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+20:35:33 DEBUG    boundary_layer_research.runner ΓÇö Injected API key auth header for https://openrouter.ai/api/v1
+20:35:33 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+20:35:33 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SerpAPI (google)
+20:35:33 INFO     boundary_layer_research.runner ΓÇö Dispatching synthesis pass for 272 (attempt=1, turn_length=10, temperature=0.20, max_tokens=2400)ΓÇª
+20:35:33 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:35:36 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:35:37 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): openrouter.ai:443
+20:35:39 DEBUG    urllib3.connectionpool ΓÇö https://openrouter.ai:443 "POST /api/v1/chat/completions HTTP/1.1" 200 None
+20:36:37 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_synthesis: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+20:36:37 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_synthesis at artifacts\traces\trace_20260414_203637_bfb69671.json
+20:36:37 INFO     boundary_layer_research.runner ΓÇö Final quality audit for wind farm 272: 2 blocking, 1 warning. hub_height_m=set (2 web sources), mec_mw=set (3 web sources), turbine_rotor_diameter_m=set (2 web sources)
+{
+  "wind_farm_id": "272",
+  "classification": "offshore_wind",
+  "confidence": "low",
+  "verification_summary": "Seagreen Phase 1 is a fully commissioned offshore wind farm in Scotland, operational since October 2023 with 114 Vestas V164-10.0 MW turbines on jacket foundations. The project has 1,075 MW capacity and is owned by SSE Renewables (49%), TotalEnergies (25.5%), and PTTEP (25.5%). Post-generation audit found 2 blocking and 1 warning evidence issue(s).",
+  "verified_fields": {
+    "status": "Fully Commissioned",
+    "stakeholders": [
+      "SSE Renewables (49%)",
+      "TotalEnergies (25.5%)",
+      "PTTEP (25.5%)"
+    ],
+    "capacity_mw": 1075.0,
+    "mec_mw": 1075.0,
+    "n_turbines": 114,
+    "turbine_model": "V164-10.0 MW",
+    "turbine_oem": "Vestas",
+    "turbine_rated_power_mw": 10.0,
+    "turbine_rotor_diameter_m": 164.0,
+    "hub_height_m": 120.0,
+    "foundation_type": "jacket",
+    "fully_commissioned_date": "2023-10-17"
+  },
+  "field_sources": {
+    "status": {
+      "sources": [
+        "https://www.seagreenwindenergy.com/",
+        "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/"
+      ],
+      "matches_windfarm_db": true,
+      "matches_turbine_db": null
+    },
+    "stakeholders": {
+      "sources": [
+        "https://www.seagreenwindenergy.com/",
+        "https://totalenergies.com/news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": null
+    },
+    "capacity_mw": {
+      "sources": [
+        "https://www.seagreenwindenergy.com/",
+        "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/"
+      ],
+      "matches_windfarm_db": false,
+      "matches_turbine_db": null
+    },
+    "n_turbines": {
+      "sources": [
+        "https://www.seagreenwindenergy.com/",
+        "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/"
+      ],
+      "matches_windfarm_db": false,
+      "matches_turbine_db": true
+    },
+    "foundation_type": {
+      "sources": [
+        "https://www.sserenewables.com/news-and-views/2023/04/final-jacket-foundation-installed-on-seagreen/"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": null
+    },
+    "fully_commissioned_date": {
+      "sources": [
+        "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": null
+    },
+    "turbine_model": {
+      "sources": [
+        "https://www.sserenewables.com/offshore-wind/operational-wind-farms/seagreen/",
+        "https://en.wikipedia.org/wiki/Vestas_V164",
+        "https://www.vestas.com/en/media/mwow-press-releases/2018/mhi-vestas-launches-the-first-10-mw-wind-turbine-in-history"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": true
+    },
+    "turbine_oem": {
+      "sources": [
+        "https://www.sserenewables.com/offshore-wind/operational-wind-farms/seagreen/",
+        "https://en.wikipedia.org/wiki/Vestas_V164",
+        "https://www.vestas.com/en/media/mwow-press-releases/2018/mhi-vestas-launches-the-first-10-mw-wind-turbine-in-history"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": true
+    },
+    "turbine_rated_power_mw": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vestas_V164",
+        "https://www.vestas.com/en/media/mwow-press-releases/2018/mhi-vestas-launches-the-first-10-mw-wind-turbine-in-history"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": true
+    },
+    "turbine_rotor_diameter_m": {
+      "sources": [
+        "https://en.wikipedia.org/wiki/Vestas_V164",
+        "https://www.vestas.com/en/media/mwow-press-releases/2018/mhi-vestas-launches-the-first-10-mw-wind-turbine-in-history"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": true
+    },
+    "hub_height_m": {
+      "sources": [
+        "https://www.scottish-enterprise.com/insights-and-events/insights/seagreen-offshore-wind-farm-is-harnessing-the-energy-of-north-sea-wind",
+        "https://grokipedia.com/page/Seagreen_Offshore_Wind_Farm"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": true
+    },
+    "mec_mw": {
+      "sources": [
+        "https://sgofto.co.uk/",
+        "https://www.ofgem.gov.uk/sites/default/files/2025-04/Seagreen-Offshore-Wind-Farm-Transmission-Assets-Ex-Post-Review-dated-10-May-2024.pdf",
+        "https://www.ofgem.gov.uk/sites/default/files/2025-04/Seagreen-Offshore-Wind-Farm-Transmission-Assets-Ex-Ante-Review-dated-13-January-2023-Non-confidential.pdf"
+      ],
+      "matches_windfarm_db": null,
+      "matches_turbine_db": null
+    }
+  },
+  "issues": [
+    {
+      "code": "value_mismatch",
+      "field": "capacity_mw",
+      "description": "Seed record shows 1140 MW but verified capacity is 1075 MW"
+    },
+    {
+      "code": "value_mismatch",
+      "field": "n_turbines",
+      "description": "Seed record shows 75 turbines but verified count is 114 turbines"
+    },
+    {
+      "code": "low_confidence",
+      "field": "foundation_type",
+      "description": "Foundation type has only 1 supporting web source URL. This pass expects at least 2 corroborating URL(s) when possible."
+    },
+    {
+      "code": "low_confidence",
+      "field": "fully_commissioned_date",
+      "description": "Fully commissioned date has only 1 supporting web source URL. This pass expects at least 2 corroborating URL(s) when possible."
+    },
+    {
+      "code": "low_confidence",
+      "field": "recent_developments",
+      "description": "Recent developments were returned for this pass, but none are dated within the last 24 months."
+    },
+    {
+      "code": "low_confidence",
+      "field": "mec_mw",
+      "description": "Maximum export capacity is based on operational/regulatory sources rather than original consent documents, though multiple official sources confirm 1,075 MW"
+    },
+    {
+      "code": "source_not_accessible",
+      "field": "mec_mw",
+      "description": "Grid export / MEC completed only 1 successful fetch_webpage call(s); at least 2 fetched pages are required for this pass."
+    },
+    {
+      "code": "low_confidence",
+      "field": "foundation_type",
+      "description": "Foundation type has only 1 web source URL. Key claims should be corroborated by at least two URLs when possible."
+    },
+    {
+      "code": "low_confidence",
+      "field": "fully_commissioned_date",
+      "description": "Fully commissioned date has only 1 web source URL. Key claims should be corroborated by at least two URLs when possible."
+    },
+    {
+      "code": "low_confidence",
+      "field": "recent_developments",
+      "description": "Recent developments were returned, but none are dated within the last 24 months."
+    }
+  ],
+  "recent_developments": [
+    {
+      "title": "TotalEnergies farms down 25.5% stake to PTTEP",
+      "date": "2023-12-21",
+      "summary": "TotalEnergies sold 25.5% equity stake in Seagreen to Thailand's PTTEP for \u00a3522 million, creating new ownership structure with SSE Renewables (49%), TotalEnergies (25.5%), and PTTEP (25.5%).",
+      "source_url": "https://totalenergies.com/news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep"
+    },
+    {
+      "title": "Seagreen becomes fully operational",
+      "date": "2023-10-17",
+      "summary": "All 114 Vestas V164-10.0 MW turbines at the 1,075 MW Seagreen Offshore Wind Farm are now fully operational, making it Scotland's largest and world's deepest fixed-bottom offshore wind farm.",
+      "source_url": "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/"
+    },
+    {
+      "title": "Final jacket foundation installation completed",
+      "date": "2023-04-01",
+      "summary": "Installation of the 114th and final jacket foundation completed, including world's deepest fixed-bottom wind turbine foundation at 58.6 meters depth.",
+      "source_url": "https://www.sserenewables.com/news-and-views/2023/04/final-jacket-foundation-installed-on-seagreen/"
+    }
+  ],
+  "source_urls": [
+    "https://www.seagreenwindenergy.com/",
+    "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/",
+    "https://totalenergies.com/news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep",
+    "https://www.sserenewables.com/news-and-views/2023/04/final-jacket-foundation-installed-on-seagreen/",
+    "https://www.sserenewables.com/offshore-wind/operational-wind-farms/seagreen/",
+    "https://en.wikipedia.org/wiki/Vestas_V164",
+    "https://www.vestas.com/en/media/mwow-press-releases/2018/mhi-vestas-launches-the-first-10-mw-wind-turbine-in-history",
+    "https://www.scottish-enterprise.com/insights-and-events/insights/seagreen-offshore-wind-farm-is-harnessing-the-energy-of-north-sea-wind",
+    "https://grokipedia.com/page/Seagreen_Offshore_Wind_Farm",
+    "https://sgofto.co.uk/",
+    "https://www.ofgem.gov.uk/sites/default/files/2025-04/Seagreen-Offshore-Wind-Farm-Transmission-Assets-Ex-Post-Review-dated-10-May-2024.pdf",
+    "https://www.ofgem.gov.uk/sites/default/files/2025-04/Seagreen-Offshore-Wind-Farm-Transmission-Assets-Ex-Ante-Review-dated-13-January-2023-Non-confidential.pdf"
+  ],
+  "evidence": {
+    "trace_path": "artifacts\\traces\\trace_bundle_20260414_203637_272.json",
+    "trace_created_at": "2026-04-14T20:23:10.618103",
+    "tool_call_count": 33,
+    "fetched_urls": [
+      "https://www.seagreenwindenergy.com/",
+      "https://www.offshorewind.biz/2022/09/05/seagreen-foundations-installation-passes-halfway-mark/",
+      "https://www.sse.com/news-and-views/2023/10/scotland-s-largest-offshore-wind-farm-now-fully-operational/",
+      "https://totalenergies.com/news/press-releases/scotland-totalenergies-farms-down-255-seagreen-offshore-wind-farm-pttep",
+      "https://www.sserenewables.com/news-and-views/2023/04/final-jacket-foundation-installed-on-seagreen/",
+      "https://www.sserenewables.com/offshore-wind/operational-wind-farms/seagreen/",
+      "https://en.wikipedia.org/wiki/Vestas_V164",
+      "https://www.vestas.com/en/media/mwow-press-releases/2018/mhi-vestas-launches-the-first-10-mw-wind-turbine-in-history",
+      "https://www.scottish-enterprise.com/insights-and-events/insights/seagreen-offshore-wind-farm-is-harnessing-the-energy-of-north-sea-wind",
+      "https://grokipedia.com/page/Seagreen_Offshore_Wind_Farm",
+      "https://sgofto.co.uk/"
+    ]
+  },
+  "generated_at": "2026-04-14T19:36:37.082184+00:00",
+  "model": {
+    "provider": "trajectorykit",
+    "name": "deepseek/deepseek-v3.2"
+  }
+}
+

@@ -1,0 +1,143 @@
+18:15:55 INFO     boundary_layer_research.seed ΓÇö Turbine DB match: 'Seagreen' ΓåÆ 114 turbines, 1 distinct spec(s)
+18:15:55 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:15:55 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "GET /api/tags HTTP/1.1" 200 341
+18:15:55 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:15:57 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 30022
+18:15:57 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:15:57 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:15:57 INFO     boundary_layer_research.runner ΓÇö Dispatching overview category for 272 (attempt=1, turn_length=16, temperature=1.00, max_tokens=2000)ΓÇª
+18:15:57 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:16:38 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1976
+18:16:38 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:16:39 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Phase+1+Windfarm+status+capacity+turbines+foundation+owners+commissioning+date&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 34088
+18:16:39 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:17:03 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1633
+18:17:03 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:17:05 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Wind+Farm+capacity+MW+number+of+turbines+foundation+type+ownership+percentage&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 40349
+18:17:05 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:17:40 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:17:40 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:17:41 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+wind+farm+capacity+MW+ownership+split+SSE+Renewables+TotalEnergies+PTTEP&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 41436
+18:17:41 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:18:02 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1389
+18:18:02 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:18:05 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Wind+Farm+capacity+MW&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 44670
+18:18:05 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:18:43 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:18:43 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_overview: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:18:43 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_overview at artifacts\traces\trace_20260414_181843_aaf4c0f8.json
+18:18:43 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:18:45 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 35375
+18:18:45 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:18:45 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:18:45 INFO     boundary_layer_research.runner ΓÇö Dispatching overview category for 272 (attempt=2, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+18:18:46 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:19:31 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:19:31 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:19:32 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Phase+1+Windfarm+status+capacity+turbines+ownership+foundation+type+commissioning+date&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 33198
+18:19:32 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:22:12 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:22:12 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_overview: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:22:12 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_overview at artifacts\traces\trace_20260414_182212_0516679b.json
+18:22:12 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:22:14 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 32748
+18:22:14 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:22:14 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:22:14 INFO     boundary_layer_research.runner ΓÇö Dispatching overview category for 272 (attempt=3, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+18:22:14 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:23:13 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:23:13 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:23:14 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Phase+1+Windfarm+status+capacity+turbines+owners+foundation+type+commissioning+date&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 37648
+18:23:14 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:23:47 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1734
+18:23:47 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:23:48 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+offshore+wind+farm+foundation+type+ownership+percentage+SSE+TotalEnergies+PTTEP&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 51478
+18:23:48 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:24:53 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:24:53 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_overview: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:24:53 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_overview at artifacts\traces\trace_20260414_182453_dfa75e34.json
+18:24:53 INFO     boundary_layer_research.runner ΓÇö Category audit for overview after attempt 3: 1 blocking, 0 warning.
+18:24:53 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:24:55 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 32695
+18:24:55 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:24:55 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:24:55 INFO     boundary_layer_research.runner ΓÇö Dispatching turbine_specs category for 272 (attempt=1, turn_length=16, temperature=1.00, max_tokens=2000)ΓÇª
+18:24:55 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:25:31 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1876
+18:25:31 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:25:32 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Phase+1+Windfarm+turbine+model+specifications&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 43923
+18:25:32 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:26:15 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:26:15 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:26:16 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+wind+farm+114+turbines+model+Vestas+MHI+Vestas&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 61067
+18:26:16 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:27:34 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:27:34 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_turbine_specs: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:27:34 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_turbine_specs at artifacts\traces\trace_20260414_182734_bcd40151.json
+18:27:34 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:27:35 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 32302
+18:27:35 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:27:35 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:27:35 INFO     boundary_layer_research.runner ΓÇö Dispatching turbine_specs category for 272 (attempt=2, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+18:27:35 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:28:05 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1534
+18:28:05 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:28:06 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Wind+Farm+turbine+model+manufacturer+specifications&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 45430
+18:28:06 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:30:54 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:30:54 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_turbine_specs: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:30:54 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_turbine_specs at artifacts\traces\trace_20260414_183054_4f8d97c4.json
+18:30:54 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:30:57 WARNING  boundary_layer_research.runner ΓÇö Configured SearXNG is unavailable at http://localhost:8888; using DuckDuckGo HTML fallback instead.
+18:30:57 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:30:57 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> DuckDuckGo HTML
+18:30:57 INFO     boundary_layer_research.runner ΓÇö Dispatching turbine_specs category for 272 (attempt=3, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+18:30:57 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:31:31 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1746
+18:31:31 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTPS connection (1): html.duckduckgo.com:443
+18:31:32 DEBUG    urllib3.connectionpool ΓÇö https://html.duckduckgo.com:443 "POST /html/ HTTP/1.1" 200 None
+18:31:32 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:34:18 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:34:18 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_turbine_specs: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:34:18 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_turbine_specs at artifacts\traces\trace_20260414_183418_60572cc2.json
+18:34:18 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:34:21 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 32333
+18:34:21 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:34:21 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:34:21 INFO     boundary_layer_research.runner ΓÇö Dispatching hub_height category for 272 (attempt=1, turn_length=16, temperature=1.00, max_tokens=2000)ΓÇª
+18:34:21 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:34:51 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1518
+18:34:51 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:34:53 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Wind+Farm+turbine+specifications+hub+height&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 48092
+18:34:53 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:37:14 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 None
+18:37:14 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_hub_height: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:37:14 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_hub_height at artifacts\traces\trace_20260414_183714_4f0866d2.json
+18:37:14 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:37:16 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 31842
+18:37:16 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:37:16 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:37:16 INFO     boundary_layer_research.runner ΓÇö Dispatching hub_height category for 272 (attempt=2, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+18:37:16 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:37:43 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1299
+18:37:43 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:37:44 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+Phase+1+Windfarm+hub+height+Vestas+V164-10.0+MW&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 46971
+18:37:44 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:38:10 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1685
+18:38:10 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:38:21 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 602
+18:38:21 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:38:22 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=Seagreen+wind+farm+turbine+hub+height+specification&format=json&categories=general%2Cnews&language=en HTTP/1.1" 200 46686
+18:38:22 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:38:45 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1172
+18:38:45 WARNING  boundary_layer_research.runner ΓÇö trace.save() failed for wind farm 272_hub_height: 'charmap' codec can't encode characters in position 710-711: character maps to <undefined>. Falling back to UTF-8 trace export.
+18:38:45 INFO     boundary_layer_research.runner ΓÇö Saved TrajectoryKit trace for wind farm 272_hub_height at artifacts\traces\trace_20260414_183845_a379ae5e.json
+18:38:45 INFO     boundary_layer_research.runner ΓÇö Category audit for hub_height after attempt 2: 1 blocking, 0 warning.
+18:38:45 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
+18:38:46 DEBUG    urllib3.connectionpool ΓÇö http://localhost:8888 "GET /search?q=test&format=json HTTP/1.1" 200 31848
+18:38:46 INFO     boundary_layer_research.runner ΓÇö Registered fetch_webpage tool in TOOLS schema
+18:38:46 INFO     boundary_layer_research.runner ΓÇö Overrode search_web -> SearXNG (http://localhost:8888)
+18:38:46 INFO     boundary_layer_research.runner ΓÇö Dispatching hub_height category for 272 (attempt=3, turn_length=20, temperature=0.20, max_tokens=2400)ΓÇª
+18:38:46 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): 127.0.0.1:11434
+18:39:12 DEBUG    urllib3.connectionpool ΓÇö http://127.0.0.1:11434 "POST /v1/chat/completions HTTP/1.1" 200 1420
+18:39:12 DEBUG    urllib3.connectionpool ΓÇö Starting new HTTP connection (1): localhost:8888
