@@ -251,6 +251,30 @@ def _patch_tools(tk_tools, tk_agent=None) -> None:
         logger.warning("No search backend available — search_web will fail")
 
 
+def _maybe_save_trace(result: dict, wind_farm_id: str) -> str | None:
+    """Persist TrajectoryKit trace artifacts when enabled.
+
+    Controlled by env var RESEARCH_SAVE_TRACE (default: false).
+    """
+    enabled = os.environ.get("RESEARCH_SAVE_TRACE", "").strip().lower() in {"1", "true", "yes", "on"}
+    if not enabled:
+        return None
+
+    trace = result.get("trace")
+    if trace is None or not hasattr(trace, "save"):
+        logger.warning("Trace saving enabled, but no trace object was returned for wind farm %s", wind_farm_id)
+        return None
+
+    try:
+        path = trace.save()
+    except Exception as exc:
+        logger.warning("Failed to save trace for wind farm %s: %s", wind_farm_id, exc)
+        return None
+
+    logger.info("Saved TrajectoryKit trace for wind farm %s at %s", wind_farm_id, path)
+    return str(path)
+
+
 def run_research(
     wind_farm_id: int | str,
     *,
@@ -339,6 +363,7 @@ def run_research(
             turn_length=turn_length,
             verbose=verbose,
         )
+        _maybe_save_trace(result, wf_id)
 
         raw_response = result.get("final_response", "").strip()
         if not raw_response:
