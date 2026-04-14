@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import math
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from typing import Literal
@@ -120,6 +119,14 @@ class ModelInfo:
 
 
 @dataclass
+class ResearchEvidence:
+    trace_path: str | None = None
+    trace_created_at: str | None = None
+    tool_call_count: int = 0
+    fetched_urls: list[str] = field(default_factory=list)
+
+
+@dataclass
 class FieldSourceEntry:
     """Per-field source attribution with DB match flags."""
     sources: list[str] = field(default_factory=list)
@@ -138,6 +145,7 @@ class WindFarmResearchReport:
     issues: list[DeepResearchIssue] = field(default_factory=list)
     recent_developments: list[DeepResearchRecentDevelopment] = field(default_factory=list)
     source_urls: list[str] = field(default_factory=list)
+    evidence: ResearchEvidence = field(default_factory=ResearchEvidence)
     generated_at: str = ""
     model: ModelInfo = field(default_factory=ModelInfo)
 
@@ -169,6 +177,30 @@ def normalize_string_list(value: object) -> list[str]:
     if not isinstance(value, list):
         return []
     return [str(item).strip() for item in value if isinstance(item, str) and item.strip()]
+
+
+def normalize_evidence(value: object) -> ResearchEvidence:
+    if isinstance(value, ResearchEvidence):
+        return value
+    if not isinstance(value, dict):
+        return ResearchEvidence()
+
+    def _str(v: object) -> str | None:
+        return v.strip() if isinstance(v, str) and v.strip() else None
+
+    def _int(v: object) -> int:
+        if isinstance(v, int) and not isinstance(v, bool) and v >= 0:
+            return v
+        if isinstance(v, float) and not isinstance(v, bool) and v.is_integer() and v >= 0:
+            return int(v)
+        return 0
+
+    return ResearchEvidence(
+        trace_path=_str(value.get("trace_path")),
+        trace_created_at=_str(value.get("trace_created_at")),
+        tool_call_count=_int(value.get("tool_call_count")),
+        fetched_urls=normalize_string_list(value.get("fetched_urls")),
+    )
 
 
 def normalize_status(value: object) -> str | None:
@@ -318,6 +350,17 @@ def normalize_field_sources(value: object) -> dict[str, FieldSourceEntry]:
     if not isinstance(value, dict):
         return {}
 
+    def _dedupe(urls: list[str]) -> list[str]:
+        seen: set[str] = set()
+        out: list[str] = []
+        for url in urls:
+            clean = url.strip()
+            if not clean or clean in seen:
+                continue
+            seen.add(clean)
+            out.append(clean)
+        return out
+
     result: dict[str, FieldSourceEntry] = {}
     for field_name, urls in value.items():
         if field_name not in VERIFIED_FIELD_NAMES:
@@ -328,9 +371,39 @@ def normalize_field_sources(value: object) -> dict[str, FieldSourceEntry]:
             clean = [urls.strip()]
         else:
             clean = []
+        clean = _dedupe(clean)
         if clean:
             result[field_name] = FieldSourceEntry(sources=clean)
     return result
+
+
+def _merge_source_urls(
+    source_urls: list[str],
+    field_sources: dict[str, FieldSourceEntry],
+    recent_developments: list[DeepResearchRecentDevelopment],
+) -> list[str]:
+    """Ensure source_urls includes field-level and recent-development URLs."""
+    seen: set[str] = set()
+    merged: list[str] = []
+
+    def _add(url: str) -> None:
+        clean = url.strip()
+        if not clean or clean in seen:
+            return
+        seen.add(clean)
+        merged.append(clean)
+
+    for url in source_urls:
+        _add(url)
+    for entry in field_sources.values():
+        for url in entry.sources:
+            if isinstance(url, str) and url.startswith(("http://", "https://")):
+                _add(url)
+    for item in recent_developments:
+        if item.source_url.startswith(("http://", "https://")):
+            _add(item.source_url)
+
+    return merged
 
 
 def compute_db_matches(
@@ -517,16 +590,26 @@ def normalize_report(
     wind_farm_id: str,
     model_name: str = "trajectorykit-local",
     seed=None,
+    evidence: object | None = None,
 ) -> WindFarmResearchReport:
     """Validate and normalize raw JSON from TrajectoryKit into a WindFarmResearchReport."""
     verified = normalize_verified_fields(raw.get("verified_fields"))
     field_sources = normalize_field_sources(raw.get("field_sources"))
+    normalized_evidence = normalize_evidence(evidence)
+    issues = normalize_issues(raw.get("issues"))
+    recent_developments = normalize_recent_developments(raw.get("recent_developments"))
 
     # Compute DB match flags from seed data
     if seed is not None:
         field_sources = compute_db_matches(verified, field_sources, seed)
         _backfill_from_turbine_db(verified, field_sources, seed)
         _backfill_from_windfarm_db(verified, field_sources, seed)
+
+    source_urls = _merge_source_urls(
+        normalize_string_list(raw.get("source_urls")),
+        field_sources,
+        recent_developments,
+    )
 
     return WindFarmResearchReport(
         wind_farm_id=wind_farm_id,
@@ -535,15 +618,21 @@ def normalize_report(
         verification_summary=str(raw.get("verification_summary", "No summary was returned by the research model.")),
         verified_fields=verified,
         field_sources=field_sources,
-        issues=normalize_issues(raw.get("issues")),
-        recent_developments=normalize_recent_developments(raw.get("recent_developments")),
-        source_urls=normalize_string_list(raw.get("source_urls")),
+        issues=issues,
+        recent_developments=recent_developments,
+        source_urls=source_urls,
+        evidence=normalized_evidence,
         generated_at=datetime.now(timezone.utc).isoformat(),
         model=ModelInfo(provider="trajectorykit", name=model_name),
     )
 
 
-def make_error_report(wind_farm_id: str, message: str, model_name: str = "trajectorykit-local") -> WindFarmResearchReport:
+def make_error_report(
+    wind_farm_id: str,
+    message: str,
+    model_name: str = "trajectorykit-local",
+    evidence: object | None = None,
+) -> WindFarmResearchReport:
     """Return a minimal error report when research fails."""
     return WindFarmResearchReport(
         wind_farm_id=wind_farm_id,
@@ -557,6 +646,7 @@ def make_error_report(wind_farm_id: str, message: str, model_name: str = "trajec
                 description=message,
             )
         ],
+        evidence=normalize_evidence(evidence),
         generated_at=datetime.now(timezone.utc).isoformat(),
         model=ModelInfo(provider="trajectorykit", name=model_name),
     )

@@ -1,16 +1,23 @@
 # TrajectoryKit configuration — LOCAL LLM (Ollama / vLLM)
 # Use this config when running with a local model instead of OpenRouter.
 #
-# Ollama:  ollama serve  →  http://localhost:11434/v1
+# Ollama setup:
+#   ollama pull gemma4:26b
+#   ollama list
+#   ollama serve  →  http://127.0.0.1:11434/v1
+#
+# Smaller fallback:
+#   $env:RESEARCH_LOCAL_MODEL = "gemma4:e4b"; bl-research single 42 --provider local
+#
 # vLLM:   vllm serve <model> --port 3030  →  http://localhost:3030/v1
 #
 # Usage:
 #   bl-research single 42 --provider local
-#   bl-research single 42 --config configs/wind_farm_research_local.yaml
+#   bl-research single 42 --config configs\wind_farm_research_local.yaml
 
 model:
-  name: "qwen2.5:32b"                      # Ollama model tag — change to match your pulled model
-  api_url: "http://localhost:11434/v1"      # Ollama default; change to http://localhost:3030/v1 for vLLM
+  name: "gemma4:26b"                        # primary local target; set RESEARCH_LOCAL_MODEL=gemma4:e4b for a smaller fallback
+  api_url: "http://127.0.0.1:11434/v1"      # Ollama default; change to http://localhost:3030/v1 for vLLM
 
 agent:
   max_recursion_depth: 1
@@ -23,6 +30,16 @@ prompts:
   worker: "prompts/worker.md"
 
 model_profiles:
+  "gemma4:26b":
+    context_window: 262144
+    supports_reasoning_effort: false
+    default_temperature: 1.0
+
+  "gemma4:e4b":
+    context_window: 131072
+    supports_reasoning_effort: false
+    default_temperature: 1.0
+
   "qwen2.5:32b":
     context_window: 32768
     supports_reasoning_effort: false
@@ -45,4 +62,13 @@ default_profile:
 
 eval:
   turn_length: 16
-  reasoning_effort: "medium"
+  max_attempts: 3
+  min_web_fetches: 2
+  retry_turn_length: 20
+  retry_max_tokens: 2400
+  retry_temperature: 0.2
+  reasoning_effort: "medium"              # passed through automatically if trajectorykit.dispatch exposes it
+  # Optional experiment controls:
+  # attempt_turn_lengths: [16, 20, 24]
+  # attempt_temperatures: [0.7, 0.2, 0.2]
+  # attempt_max_tokens: [2000, 2400, 2400]

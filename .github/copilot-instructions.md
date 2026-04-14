@@ -8,7 +8,7 @@
 | Install dev deps | `python -m pip install -e ".[dev]"` | Needed before running `pytest` or `ruff`. |
 | Show CLI commands | `python -m boundary_layer_research.cli --help` | Works from the repo with `PYTHONPATH=src`, or use `bl-research --help` after editable install. |
 | Lint | `python -m ruff check src` | `ruff` is declared in the `dev` extra; there is no repo-specific Ruff config section yet. |
-| Run full test suite | `python -m pytest` | `pytest` is declared in the `dev` extra. The current repo does not include committed test files yet. |
+| Run full test suite | `python -m pytest` | `pytest` is declared in the `dev` extra and the repo includes committed regression tests under `tests\`. |
 | Run one test | `python -m pytest path\to\test_file.py::test_name` | Use pytest node IDs for targeted runs when tests are added. |
 | Run one research job safely | `bl-research single <wind_farm_id> --dry-run --no-persist` | Builds the research prompt without calling the model or writing to Postgres. |
 | Run a batch safely | `bl-research batch --ids 1,2,3 --dry-run --no-persist` | Useful for prompt/debug work without persistence. |
@@ -17,7 +17,7 @@
 
 - This is a Python CLI package centered on `src\boundary_layer_research\cli.py`. `single`, `batch`, and `show` are the only entry points; `single` exits with code `1` when a non-dry-run report comes back with `low` confidence.
 - The main runtime flow is: **fetch seed data from Postgres** in `seed.py` → **build the research prompt** in `prompt.py` → **run TrajectoryKit with patched search/fetch tools** in `runner.py` → **normalize and enrich the JSON report** in `schema.py` → **upsert the result to `windfarm_research_reports`** in `store.py`.
-- `runner.py` is the integration layer. It resolves config with this priority: explicit `--config` path, then provider alias (`openrouter`/`cloud` vs `local`/`ollama`/`vllm`), then `RESEARCH_LLM_PROVIDER`, then the cloud default. The YAML files in `configs\` point TrajectoryKit at the orchestrator/worker prompt files in `prompts\`.
+- `runner.py` is the integration layer. It resolves config with this priority: explicit `--config` path, then provider alias (`openrouter`/`cloud` vs `local`/`ollama`/`vllm`), then `RESEARCH_LLM_PROVIDER`, then the cloud default. Configured model names win by default; use `RESEARCH_LOCAL_MODEL` to override the local/Ollama model for a run (for example `gemma4:e4b` as a fallback). The YAML files in `configs\` point TrajectoryKit at the orchestrator/worker prompt files in `prompts\`.
 - Persistence assumes a Supabase/Postgres database. `seed.py` reads the research seed from `windfarm_database` plus a fuzzy name match into `turbine_database`; `migrations\001_create_research_reports.sql` creates the destination table used by `store.py`.
 
 ## Key conventions

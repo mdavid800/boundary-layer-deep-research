@@ -13,8 +13,10 @@ from boundary_layer_research.schema import (
     DeepResearchRecentDevelopment,
     FieldSourceEntry,
     ModelInfo,
+    ResearchEvidence,
     VerifiedWindFarmFields,
     WindFarmResearchReport,
+    normalize_evidence,
 )
 from boundary_layer_research.seed import _connect
 
@@ -31,6 +33,16 @@ def _serialize_field_sources(fs: dict) -> dict:
             "matches_turbine_db": entry.matches_turbine_db if hasattr(entry, "matches_turbine_db") else None,
         }
     return out
+
+
+def _serialize_evidence(evidence: ResearchEvidence) -> dict:
+    """Convert report evidence to a JSON-serializable dict."""
+    return {
+        "trace_path": evidence.trace_path,
+        "trace_created_at": evidence.trace_created_at,
+        "tool_call_count": evidence.tool_call_count,
+        "fetched_urls": evidence.fetched_urls,
+    }
 
 
 def save_report(report: WindFarmResearchReport) -> None:
@@ -62,6 +74,7 @@ def save_report(report: WindFarmResearchReport) -> None:
                     issues,
                     recent_developments,
                     source_urls,
+                    evidence,
                     model_provider,
                     model_name,
                     generated_at
@@ -86,6 +99,7 @@ def save_report(report: WindFarmResearchReport) -> None:
                     %(issues)s,
                     %(recent_developments)s,
                     %(source_urls)s,
+                    %(evidence)s,
                     %(model_provider)s,
                     %(model_name)s,
                     %(generated_at)s
@@ -110,6 +124,7 @@ def save_report(report: WindFarmResearchReport) -> None:
                     issues = EXCLUDED.issues,
                     recent_developments = EXCLUDED.recent_developments,
                     source_urls = EXCLUDED.source_urls,
+                    evidence = EXCLUDED.evidence,
                     model_provider = EXCLUDED.model_provider,
                     model_name = EXCLUDED.model_name,
                     generated_at = EXCLUDED.generated_at
@@ -135,6 +150,7 @@ def save_report(report: WindFarmResearchReport) -> None:
                     "issues": json.dumps([{"code": i.code, "field": i.field, "description": i.description} for i in report.issues]),
                     "recent_developments": json.dumps([{"title": d.title, "date": d.date, "summary": d.summary, "source_url": d.source_url} for d in report.recent_developments]),
                     "source_urls": report.source_urls,
+                    "evidence": json.dumps(_serialize_evidence(report.evidence)),
                     "model_provider": report.model.provider,
                     "model_name": report.model.name,
                     "generated_at": report.generated_at,
@@ -170,6 +186,11 @@ def get_report(wind_farm_id: int | str) -> WindFarmResearchReport | None:
                 fs_raw = json.loads(fs_raw or "{}")
             elif not isinstance(fs_raw, dict):
                 fs_raw = {}
+            evidence_raw = row.get("evidence")
+            if isinstance(evidence_raw, str):
+                evidence_raw = json.loads(evidence_raw or "{}")
+            elif not isinstance(evidence_raw, dict):
+                evidence_raw = {}
 
             return WindFarmResearchReport(
                 wind_farm_id=str(row["wind_farm_id"]),
@@ -213,6 +234,7 @@ def get_report(wind_farm_id: int | str) -> WindFarmResearchReport | None:
                     for d in devs_raw
                 ],
                 source_urls=row.get("source_urls") or [],
+                evidence=normalize_evidence(evidence_raw),
                 generated_at=str(row.get("generated_at", "")),
                 model=ModelInfo(
                     provider=row.get("model_provider", "trajectorykit"),

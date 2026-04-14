@@ -28,6 +28,10 @@ The project currently uses TrajectoryKit through the public `dispatch(...)` API 
    - Requires per-field source URLs and issue coding.
    - Explicitly instructs deeper verification for hard-to-verify fields.
 
+5. **Trace evidence is now first-class in the report model**
+   - Reports now include an `evidence` block with trace path, trace creation time, tool-call counts, and fetched URLs.
+   - The persistence layer stores that evidence alongside the normalized report.
+
 ## Gaps vs. TrajectoryKit capability
 
 Based on TrajectoryKit README and public API examples, there are additional capabilities available that are not yet fully leveraged.
@@ -45,23 +49,21 @@ Why this matters for Boundary Layer:
 
 ### 2) Limited use of advanced dispatch options
 
-The integration currently uses only a subset of dispatch controls.
+The integration still uses only a subset of dispatch controls, but now routes supported runtime controls through the public `dispatch(...)` signature where possible.
 
 Potentially useful options from TrajectoryKit public API include:
-- `config_path` loading from dispatch level (if delegating config ownership to TrajectoryKit)
 - per-run token/temperature tuning (`max_tokens`, `temperature`)
-- model override at call-time (`model`)
-- reasoning effort tuning (`reasoning_effort`) where model/provider supports it
+- reasoning effort tuning (`reasoning_effort`) where model/provider supports it (not exposed by current `dispatch` API)
 
-Current approach (external monkey-patching of `trajectorykit.config` and `trajectorykit.agent`) works, but is tightly coupled to internal module behavior.
+Current approach now keeps runtime overrides scoped to `trajectorykit.agent` for model/API routing and auth, plus custom tool wiring for `fetch_webpage`. That is still a patch-based integration, but the patch surface is narrower and tied to places TrajectoryKit 0.1.0 does not expose publicly.
 
 ### 3) Verification pipeline / multi-stage refinement not integrated
 
 TrajectoryKit docs describe richer workflows (verification, spot-check/citation phases, post-processing chain for final quality). The current package has its own schema validation and normalization but does not yet invoke a comparable explicit multi-stage verifier.
 
-### 4) No first-class evidence linkage in report schema yet
+### 4) Evidence linkage is now available, but could grow further later
 
-The report output includes `field_sources` and `source_urls`, but not a dedicated `trace_path` / `trace_id` / `evidence_bundle_id` field to connect each report row to raw execution artifacts.
+The report output now includes a dedicated `evidence` block linking each report to its TrajectoryKit trace path, trace timestamp, tool-call count, and fetched URLs. A future enhancement could add a stable `trace_id` / `evidence_bundle_id` if cross-system joins become important.
 
 ## Recommendations (prioritized)
 
@@ -69,24 +71,25 @@ The report output includes `field_sources` and `source_urls`, but not a dedicate
    - Keep `RESEARCH_SAVE_TRACE=true` in research environments.
    - Persist trace path/ID in your datastore for each wind farm report.
 
-2. **Next: add explicit evidence fields to report model**
+2. **Completed: add explicit evidence fields to report model**
    - Add `evidence` block, e.g.:
      - `trace_path`
      - `trace_created_at`
      - `tool_call_count`
      - `fetched_urls`
 
-3. **Then: reduce monkey-patching reliance**
+3. **Completed: reduce monkey-patching reliance**
    - Prefer stable public dispatch parameters where possible.
    - Keep monkey patches only for custom tool behavior that cannot be configured cleanly.
 
-4. **Quality stage:** introduce a second-pass verifier
+4. **Completed: quality stage with a second-pass verifier**
    - Add a post-generation audit pass for citation sufficiency, recency checks, and claim/source consistency.
    - This can be inspired by TrajectoryKit verification stages without requiring full benchmark pipeline adoption.
 
-5. **Prompt and config tuning experiments**
-   - Compare turn budgets and reasoning effort per provider.
-   - Measure impact on missing key fields (`hub_height_m`, `mec_mw`, rotor diameter).
+5. **Partially completed: prompt/config tuning surface**
+   - Added configurable retry turn budgets / temperatures / max tokens so provider experiments can be run from config.
+   - Added audit metrics around key missing fields (`hub_height_m`, `mec_mw`, rotor diameter) so tuning impact is visible in logs and traces.
+   - Cross-provider comparisons still need to be run operationally.
 
 ## Practical checklist for “developer-guideline closeness”
 
@@ -95,8 +98,9 @@ The report output includes `field_sources` and `source_urls`, but not a dedicate
 - [x] Use tool calling and web retrieval.
 - [x] Produce structured outputs with source grounding.
 - [~] Save and retain full trace artifacts (now available; must be enabled operationally).
-- [ ] Add explicit multi-stage verification/refinement loop.
-- [ ] Add first-class evidence linkage in persisted report schema.
+- [x] Add first-class evidence linkage in persisted report schema.
+- [x] Narrow runtime patching to model/auth overrides plus custom tool wiring.
+- [x] Add explicit multi-stage verification/refinement loop.
 
 ## External references
 

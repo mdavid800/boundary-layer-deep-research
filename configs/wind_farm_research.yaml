@@ -11,7 +11,7 @@
 # To use a local model instead, see configs/wind_farm_research_local.yaml
 
 model:
-  name: "google/gemini-3.1-flash-lite-preview"
+  name: "openai/gpt-5.4"
   api_url: "https://openrouter.ai/api/v1"
 
 agent:
@@ -23,6 +23,12 @@ prompts:
   worker: "prompts/worker.md"
 
 model_profiles:
+  "openai/gpt-5.4":
+    context_window: 1050000
+    supports_reasoning_effort: true
+    default_reasoning_effort: "medium"
+    default_temperature: 1.0
+
   "google/gemini-3.1-flash-lite-preview":
     context_window: 1048576
     supports_reasoning_effort: true
@@ -48,4 +54,13 @@ default_profile:
 
 eval:
   turn_length: 16
-  reasoning_effort: "medium"
+  max_attempts: 3
+  min_web_fetches: 2
+  retry_turn_length: 20
+  retry_max_tokens: 2400
+  retry_temperature: 0.2
+  reasoning_effort: "medium"              # passed through automatically if trajectorykit.dispatch exposes it
+  # Optional experiment controls:
+  # attempt_turn_lengths: [16, 20, 24]
+  # attempt_temperatures: [1.0, 0.2, 0.2]
+  # attempt_max_tokens: [2000, 2400, 2400]
